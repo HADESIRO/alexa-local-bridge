@@ -22,3 +22,5 @@ alexa-projet*.json
 diagnostic*.json
 alexa.fragment.yaml
 alexa.section.yaml
+maintenance-rc6*.csv
+maintenance-rc6*.pdf
