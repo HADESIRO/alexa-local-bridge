@@ -13,6 +13,8 @@ jobs:
       - run: python3 -m venv .venv && .venv/bin/python -m pip install -r alexa_local_bridge/requirements.txt
       - run: PYTHONPATH=alexa_local_bridge .venv/bin/python -m unittest -v
       - run: node test_logique.cjs
+      - run: node test_assistant.cjs
+      - run: .venv/bin/python -m pip install PyYAML && .venv/bin/python controle_yaml.py
       - run: docker build --pull -t bridge-test alexa_local_bridge
       - run: docker run --rm --network none bridge-test python -c "import server, live, areas; assert server.HTML.is_file()"
       - run: .venv/bin/python -m pip install playwright
