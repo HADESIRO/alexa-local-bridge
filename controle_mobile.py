@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         page.route('**/*',serve)
         page.goto('https://bridge.invalid/')
         page.locator('#persist:enabled').wait_for()
-        for tab in ['devices','reviewTab','healthTab','live','prefs','logs','archiveTab']:
+        for tab in ['devices','reviewTab','healthTab','live','prefs','logs','archiveTab','setup']:
             page.locator('[data-tab="'+tab+'"]').click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,tab)
         page.locator('[data-tab="reviewTab"]').click()

@@ -48,3 +48,14 @@ Une validation matérielle porte uniquement sur l’architecture effectivement t
 - [ ] Vérifier qu’une reprise non confirmée est annulée par rechargement. Confirmer ensuite une reprise complète et tester le retour à N−1.
 - [ ] Ouvrir Diagnostic. Relire le rapport JSON, vérifier l’absence de données nominatives.
 - [ ] Vérifier le menu Historique sur smartphone, le déploiement Docker et Ingress puis la commande vocale de référence.
+
+## RC5 — assistant et compatibilité
+
+- [ ] Noter le mode d’installation, l’architecture et les versions de HAOS et Core. Exporter le projet et sauvegarder HAOS.
+- [ ] Vérifier noms, pièces, sélection et historique après migration depuis RC4.
+- [ ] Lire HA, ouvrir Assistant et comparer une lampe avec ses modes de couleur déclarés dans HA.
+- [ ] Renseigner une origine Zigbee2MQTT et une origine Tuya Local. Vérifier les compteurs par pièce, recharger puis restaurer uniquement les origines.
+- [ ] Tester deux noms similaires, la proposition de remplacement, l’annulation et les noms existants.
+- [ ] Vérifier sur une copie la désélection limitée à la pièce et à l’origine choisies.
+- [ ] Vérifier les deux formats YAML sans remplacer les autres filtres. Exécuter le contrôle de configuration dans HA.
+- [ ] Vérifier l’interface mobile, la découverte, une commande Zigbee et une commande Tuya puis le retour arrière.

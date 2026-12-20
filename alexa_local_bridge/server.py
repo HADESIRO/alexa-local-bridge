@@ -16,6 +16,38 @@ LIMIT = 16 * 1024 * 1024
 DOMAINS = {'light','switch','input_boolean','cover','climate','scene','script','sensor','binary_sensor'}
 
 
+def capabilities(domain, attrs):
+    """Only transmit labels derived from supported HA properties."""
+    result=[]
+    if domain in ('light','switch','input_boolean'):
+        result.append('Marche / arrêt')
+    if domain=='light':
+        modes=attrs.get('supported_color_modes')
+        modes={x for x in modes if isinstance(x,str)} if isinstance(modes,list) else set()
+        if modes & {'brightness','color_temp','hs','xy','rgb','rgbw','rgbww','white'}:
+            result.append('Luminosité')
+        if 'color_temp' in modes:
+            result.append('Température de blanc')
+        if modes & {'hs','xy','rgb','rgbw','rgbww'}:
+            result.append('Couleur')
+    if domain=='cover':
+        flags=attrs.get('supported_features')
+        if type(flags) is int and flags>0:
+            for bit,label in [(1,'Ouverture'),(2,'Fermeture'),(4,'Position'),(8,'Arrêt')]:
+                if flags & bit:
+                    result.append(label)
+    if domain=='climate':
+        if 'current_temperature' in attrs:
+            result.append('Température mesurée')
+        if 'temperature' in attrs:
+            result.append('Consigne')
+    if domain in ('sensor','binary_sensor'):
+        result.append('Lecture de température' if domain=='sensor' else 'État binaire')
+    if domain in ('scene','script'):
+        result.append('Activation à vérifier')
+    return result
+
+
 def inventory(states):
     if not isinstance(states, list):
         raise ValueError('Réponse inattendue')
@@ -37,7 +69,7 @@ def inventory(states):
         if domain in ('scene','script') and value not in ('on','off','unavailable','unknown'):
             value = '—'
         features = attrs.get('supported_features')
-        items.append(dict(id=key, name=str(attrs.get('friendly_name') or key)[:180],
+        items.append(dict(id=key,capabilities=capabilities(domain,attrs), name=str(attrs.get('friendly_name') or key)[:180],
                           device_class=str(dc or '-')[:50], state=str(value)[:80],
                           features=features if type(features) is int else 0))
     return sorted(items,key=lambda row:row['id'])
@@ -67,7 +99,10 @@ def clean(p):
         room=x.get('room','')
         if not isinstance(room,str) or len(room)>80 or not room.isprintable():
             raise ValueError()
-        out['entities'].append(dict(id=key,room=room.strip(),room_manual=x.get('room_manual',bool(room.strip())) is not False,name=x['name'],device_class=x['device_class'],
+        origin=x.get('origin','unknown')
+        if origin not in ('unknown','zigbee','tuya','other'):
+            raise ValueError()
+        out['entities'].append(dict(id=key,origin=origin,room=room.strip(),room_manual=x.get('room_manual',bool(room.strip())) is not False,name=x['name'],device_class=x['device_class'],
             enabled=x.get('enabled') is True,actions_reviewed=x.get('actions_reviewed') is True))
     return out
 
@@ -224,7 +259,7 @@ if __name__=='__main__':
     with ThreadingHTTPServer(('0.0.0.0',8099),handler(cache,Store(Path('/data/project.json')))) as server:
         worker.start()
         Thread(target=follow,args=(cache,token,stop),daemon=True).start()
-        print('Alexa Local Bridge 1.0.0-rc4 · Ingress prêt')
+        print('Alexa Local Bridge 1.0.0-rc5 · Ingress prêt')
         try:
             server.serve_forever()
         finally:

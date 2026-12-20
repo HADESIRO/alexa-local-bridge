@@ -1,6 +1,6 @@
 name: Alexa Local Bridge
 url: https://github.com/HADESIRO/alexa-local-bridge
-version: "1.0.0-rc4"
+version: "1.0.0-rc5"
 slug: alexa_local_bridge
 description: Inventaire, suivi local et préparation du YAML Alexa
 arch: [amd64, aarch64]

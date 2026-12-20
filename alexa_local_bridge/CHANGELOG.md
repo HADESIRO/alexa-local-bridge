@@ -1,3 +1,10 @@
+# 1.0.0-rc5
+
+- Assistant par pièce et par origine déclarée, suggestions de noms et matrice de compatibilité estimée.
+- Capacités déduites des attributs Home Assistant au dernier relevé.
+- Origine facultative dans les projets et restauration sélective.
+- Export YAML trié, fragment ou section complète. Contrôles de syntaxe et de contenu.
+
 # 1.0.0-rc4
 
 - Cinq versions antérieures conservées à chaque enregistrement confirmé.

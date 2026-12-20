@@ -1,10 +1,10 @@
-# Alexa Local Bridge 1.0.0-rc4
+# Alexa Local Bridge 1.0.0-rc5
 
 Cette version candidate s’installe comme application Home Assistant OS sur amd64 ou aarch64. Elle prépare la configuration Alexa et affiche les états de Home Assistant. Le skill, Lambda et les règles Cloudflare restent indépendants. Ne pas importer ce ZIP dans AWS.
 
 ## Ressources
 
-- [Guide RC4](Alexa_Local_Bridge_RC4.pdf) et [historique des versions](alexa_local_bridge/CHANGELOG.md)
+- [Guide RC5](Alexa_Local_Bridge_RC5.pdf) et [historique des versions](alexa_local_bridge/CHANGELOG.md)
 - [Contrôles à effectuer sur HAOS](RECETTE.md)
 - [Exécutions des tests](https://github.com/HADESIRO/alexa-local-bridge/actions)
 
@@ -18,7 +18,7 @@ Cette application gère les sélections et les sauvegardes locales. Le pilotage 
 4. Démarrer le module, vérifier ses journaux, activer le démarrage automatique et l’affichage dans la barre latérale. Ouvrir l’interface via Home Assistant. Le premier diagnostic contrôle la liaison interne et le dossier de données.
 5. Ouvrir un projet JSON existant avant de lire les appareils, ou démarrer avec une sélection vide. L’assistant indique la prochaine action. Cocher uniquement les équipements voulus, choisir leurs noms vocaux et vérifier les pièces proposées. Cliquer sur « Vérifier et enregistrer » puis sur « Confirmer l’enregistrement ». Exporter aussi une copie JSON indépendante.
 
-## Mise à jour locale depuis V0.9, RC1, RC2 ou RC3
+## Mise à jour locale depuis V0.9, RC1, RC2, RC3 ou RC4
 
 Sauvegarder et exporter le projet, arrêter le module sans le désinstaller, remplacer les fichiers du même dossier local et rechercher les mises à jour. Installer la mise à jour ou reconstruire le module local. Conserver le même slug. Les pièces non vides de RC1 restent prioritaires. Les champs vides peuvent reprendre la pièce de Home Assistant. Vérifier les noms, puis enregistrer une fois le nouveau projet. Les actions de lecture et les exports ne changent pas la configuration du skill.
 
@@ -46,6 +46,9 @@ Tests locaux depuis la racine du dossier extrait, sous Linux avec Python 3.12, w
 
     PYTHONPATH=alexa_local_bridge python -m unittest -v
     node test_logique.cjs
+    node test_assistant.cjs
+    python -m pip install PyYAML
+    python controle_yaml.py
 
 Les tests simulent le serveur HA et les objets de l’interface. Ils ne valident pas la construction Docker, le navigateur, le véritable Ingress ou les commandes vocales. Utiliser RECETTE.md sur le matériel cible.
 
@@ -55,28 +58,29 @@ Les tests simulent le serveur HA et les objets de l’interface. Ils ne valident
 - https://contributors.home-assistant.io/apps/guides/ingress/
 - https://contributors.home-assistant.io/apps/guides/communication/
 
-## Nouveautés RC4
+## Nouveautés RC5
 
-> Version candidate pour Home Assistant OS. La RC4 conserve les cinq derniers projets remplacés. Aucune modification du skill, de Lambda ou du tunnel n’est nécessaire pour cette mise à jour.
-## 01   Retrouver un projet
-Ouvre Historique. La première ligne N−1 correspond au projet qui précédait le dernier enregistrement. Les lignes suivantes remontent dans le temps. Les dates s’affichent dans le fuseau du navigateur. Les anciennes copies RC3 peuvent ne pas être datées.
-Le premier enregistrement crée le projet courant. Le deuxième crée la première sauvegarde. Lorsque cinq anciennes versions sont déjà présentes, la prochaine écriture retire la plus ancienne de la liste. Une tentative refusée pour conflit ne fait pas tourner cette liste.
-## 02   Comparer deux versions
-Choisis une sauvegarde dans Source A et une autre dans B. Tu peux aussi garder le projet visible à l’écran comme référence B. Clique sur « Comparer A → B ». Le signe + indique une entrée présente uniquement dans B et le signe − une entrée présente uniquement dans A.
-Exemple. A contient « Lampe bureau » et B contient « Lampe lecture ». La comparaison affiche le changement de nom. Pour retrouver le premier nom, conserve A comme source et coche uniquement « Noms vocaux ».
-## 03   Choisir ce qui sera repris
-La reprise partielle cible tous les appareils dont l’identifiant est commun au projet ouvert et à A. Elle permet de reprendre les noms, les pièces et leur mode manuel, les sélections ou les réglages généraux. La reprise des réglages réinitialise la validation des événements pour permettre un nouveau contrôle.
-« Charger tout A » remplace aussi la liste d’appareils à l’écran. B sert uniquement à la comparaison. Les appareils supprimés de HA ne sont pas recréés. Vérifie les actions des scènes et scripts et la validité des anciens réglages avant utilisation.
-> Exporte d’abord les changements non enregistrés. La reprise suspend le suivi et ouvre le Bilan. Vérifie la liste puis confirme l’enregistrement. Pour abandonner, recharge la page avant de confirmer.
+> Version candidate pour HAOS. L’installation précédente a été confirmée par l’utilisateur. Le fonctionnement de cette nouvelle version sur le matériel reste à vérifier.
+## 01   Lire les capacités déclarées
+Dans Appareils, lance « Lire les appareils », puis ouvre Assistant. Choisis une pièce et une entité. L’assistant exploite le dernier relevé disponible. Après une modification dans HA, relis les appareils et recalcule le bilan.
+Pour les lampes, la luminosité, la couleur et le réglage du blanc dépendent des modes déclarés. Pour les volets, le module lit les indicateurs d’ouverture, de fermeture, de position et d’arrêt. Pour le chauffage, il relève les attributs de mesure et de consigne. Ces indices doivent être confirmés sur l’équipement.
+## 02   Renseigner les origines
+Choisis Zigbee2MQTT, Tuya Local ou Autre pour les équipements dont tu connais l’intégration. Les projets antérieurs démarrent avec « Non précisée ». Les origines sont conservées dans le projet par identifiant d’entité. Elles restent absentes du YAML Alexa et du diagnostic partagé.
+Les capacités sont recalculées à la lecture. Elles ne sont pas incluses dans les sauvegardes. Une restauration des origines est possible via Historique sans remplacer les noms, les pièces ni les sélections.
+## 03   Comprendre le tableau
+Candidats — le dernier relevé fournit des capacités et les règles locales de classe, d’événements et de contrôle des actions sont satisfaites.
+À vérifier — relevé manquant, capacité incertaine, classe modifiée ou état inconnu, absent ou indisponible. Contrôle l’équipement dans Home Assistant.
+Bloqués — la classe ou une vérification requise empêche l’export si cette entité est cochée. Ouvre sa fiche et examine la cause. Les compteurs de statut couvrent le filtre complet, y compris les appareils décochés.
+> Une entité candidate peut encore avoir un nom en double. Ouvre Bilan pour vérifier les noms et la sélection. Seule une découverte suivie d’un essai vocal confirme le comportement dans Alexa.
 ---
-## 04   Migrer depuis la RC3
-1. Crée une sauvegarde HAOS et exporte le projet courant en JSON. Conserve le paquet RC3 et note le nombre d’appareils cochés. Arrête le module sans le désinstaller.
-2. Extrais le ZIP et remplace uniquement le dossier /local_apps/alexa_local_bridge. Conserve le même slug et le répertoire de données. Recherche les mises à jour locales, installe la mise à jour ou reconstruis le module, puis redémarre-le.
-3. Vérifie le chargement du projet et de la copie RC3 éventuelle dans Historique. Le premier enregistrement RC4 reprend cette copie dans le nouvel historique. Le fichier antérieur project.previous.json reste sur disque sans être actualisé.
-## 05   Lire le diagnostic
-La note sur trois vérifie la connexion interne, la synchronisation des pièces et le stockage. Le compteur de sauvegardes est distinct. Un bon résultat local ne confirme ni la liaison OAuth, ni Cloudflare, ni la commande vocale.
-Le rapport JSON reprend la version, des statuts normalisés, le nombre d’entités et de sauvegardes et le dernier ping. Il ne contient pas les noms, pièces, identifiants, journaux ou jetons. Ces agrégats peuvent indiquer la taille de l’installation. Relis l’aperçu avant de partager le fichier.
-## 06   Stockage et reprise de secours
-La RC4 prépare le projet et les cinq versions dans un fichier temporaire, synchronise son contenu puis remplace /data/project.json. Prévois de la place pour le fichier courant et la nouvelle copie. Un seul JSON exporté ne transporte pas l’historique.
-En cas de corruption ou de perte du stockage, restaure une sauvegarde HAOS externe. Pour revenir à la RC3, privilégie la sauvegarde réalisée avant migration. Relis les appareils, compare les sélections et teste une commande sans risque.
-> 25 tests Python réussis et scénarios JavaScript simulés réussis. Les essais Docker, navigateur, Ingress réel et commande vocale sur le matériel restent ouverts.
+## 04   Configurer une pièce
+Filtre sur une pièce et éventuellement une origine. Choisis un équipement. Le nom proposé associe le type à la pièce ou à une partie de l’identifiant. Si un nom similaire existe dans le projet, un numéro est ajouté. Confirme pour modifier le brouillon ou ouvre la fiche pour saisir un autre nom.
+Le bouton de désélection agit seulement sur les appareils correspondant aux deux filtres et exige une pièce nommée. Relis le nombre affiché avant confirmation. Dans Bilan, vérifie les écarts puis confirme l’enregistrement du projet.
+## 05   Préparer le YAML
+Le fragment par défaut se fusionne sous alexa.smart_home. Utilise la section complète uniquement si la clé alexa est absente. Les deux formats trient les entités par pièce et par nom sans créer de groupes Alexa. Conserve les filtres et paramètres précédents. Vérifie la configuration dans Home Assistant avant de redémarrer.
+Le module ne lit pas le YAML actif et ne l’écrit pas. Les références !secret doivent correspondre à des entrées locales si l’option des événements est activée.
+## 06   Mettre à jour et revenir en arrière
+Exporte le projet JSON, conserve la RC4 et sauvegarde HAOS. Pour une installation depuis GitHub, intègre les fichiers décompressés à la racine du dépôt HADESIRO/alexa-local-bridge. Contrôle les changements et le workflow. Une fois la version disponible sur la branche utilisée, recherche les mises à jour dans HAOS.
+En installation locale, arrête le module et remplace seulement /local_apps/alexa_local_bridge avant de reconstruire. Conserve le slug et les données. Ne désinstalle pas le module. Dans les deux cas, vérifie la version affichée, les sélections et l’historique.
+En cas de régression, restaure la sauvegarde HAOS antérieure. La RC4 ignore le champ d’origine. Conserve l’export RC5 séparément pour éviter de perdre ce renseignement.
+> Tests locaux réussis — 30 tests Python, scénarios JavaScript et lecture des deux formats YAML avec PyYAML. Docker, navigateur, Ingress réel et commandes vocales restent à valider sur cette version.

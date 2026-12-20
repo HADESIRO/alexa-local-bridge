@@ -3,6 +3,11 @@ test_internal (test_areas.Areas.test_internal) ... ok
 test_loss (test_areas.Areas.test_loss) ... ok
 test_old_local_choice (test_areas.Areas.test_old_local_choice) ... ok
 test_redirect (test_areas.Areas.test_redirect) ... ok
+test_cover (test_equipements.Equipment.test_cover) ... ok
+test_history_origin (test_equipements.Equipment.test_history_origin) ... ok
+test_information_minimization (test_equipements.Equipment.test_information_minimization) ... ok
+test_light_modes (test_equipements.Equipment.test_light_modes) ... ok
+test_rc4_origin (test_equipements.Equipment.test_rc4_origin) ... ok
 test_atomic_failure (test_history.History.test_atomic_failure) ... ok
 test_legacy (test_history.History.test_legacy) ... ok
 test_no_rotation_on_conflict (test_history.History.test_no_rotation_on_conflict) ... ok
@@ -25,7 +30,7 @@ test_migration (test_version.Version.test_migration) ... ok
 test_restore_previous (test_version.Version.test_restore_previous) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 1.333s
+Ran 30 tests in 1.299s
 
 OK
 Tests de logique OK
@@ -37,3 +42,5 @@ RC3 OK · noms proches, sélection, états, ajouts, retraits, pièces et réglag
 RC4 OK · restauration par champ, comparaison et confidentialité du rapport
 RC4 OK · comparaison entre versions A et B et reprise sans écriture
 RC3 OK · changement avant confirmation, conflit et sauvegarde simulée
+RC5 OK · assistant, origine, nom unique, filtre par pièce et formats YAML
+YAML OK · fragment, section complète et références !secret

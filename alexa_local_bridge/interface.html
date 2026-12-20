@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Alexa Local Bridge · 1.0 RC4</title>
+<title>Alexa Local Bridge · 1.0 RC5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172c41;font:15px/1.5 system-ui,sans-serif}header{background:#10273c;color:white}main,.bar,nav{max-width:1160px;margin:auto;padding:0 24px}.bar,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{padding-block:24px;font-size:19px;font-weight:650}.mark{background:#68e0c3;color:#123445;padding:3px 11px;border-radius:12px;font-size:23px}.push{margin-left:auto}nav{gap:20px}button,input,select,textarea{font:inherit;border:1px solid #c9d6df;padding:9px 13px;border-radius:9px;color:inherit;background:white;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#008b78}nav button{background:none;border:0;border-bottom:3px solid transparent;color:#bfd0de;border-radius:0;padding:10px 0}nav button[aria-current=true]{border-color:#65e8c7;color:white}.cta{background:#006c60;color:white;border-color:#006c60}button:disabled{opacity:.5;cursor:default}main{padding-bottom:40px}h1{font-size:30px;letter-spacing:-1px;margin:28px 0 15px}h2{font-size:18px;margin:0 0 12px}p{margin:7px 0 15px}small,.hint{font-size:13px;color:#51667a}.bar small{color:#b4d7da}.panel,details{background:white;border:1px solid #dfe6ed;border-radius:15px;padding:20px;margin-bottom:16px}summary{font-weight:650;color:#006c60}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}.grid>*{min-width:0}input[type=checkbox]{accent-color:#007667;width:18px;height:18px;vertical-align:middle}.entity{padding:14px 0;border-top:1px solid #e2e8ee;display:grid;grid-template-columns:auto 1fr 43%;gap:12px;align-items:center}.entity label{min-width:0;overflow-wrap:anywhere}.entity input[type=text]{min-width:0;width:100%}.entity small{display:block}.toolbar{margin-bottom:14px}.toolbar input{flex:1;min-width:100px}textarea,pre{font:13px/1.6 monospace;width:100%;overflow:auto;tab-size:2}pre{background:#10273c;color:#def6f3;padding:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.flag{background:#fff1cf;color:#76500c;padding:11px 15px;border-radius:9px;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats b{font-size:26px;display:block}.stats div{padding:15px;border-radius:12px;background:#e6f4f1}#msg{color:#9a3e17;font-weight:600;overflow-wrap:anywhere}#notice{color:#006c60}#loglist{max-height:380px;overflow:auto}#loglist div{padding:10px;border-bottom:1px solid #eee}code{overflow-wrap:anywhere}label{display:block;margin:7px 0}#rows{max-height:540px;overflow:auto}#preview{max-height:420px}button:focus-visible,input:focus-visible{outline:3px solid #38bda2}@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.bar,nav,main{padding-inline:13px}.entity{grid-template-columns:auto 1fr}.entity .fields input[type=text]{grid-column:1}.panel{padding:14px}nav{gap:14px}.push{margin-left:0}h1{font-size:25px}}
 #chart{display:flex;height:130px;align-items:flex-end;gap:4px;background:repeating-linear-gradient(#e9f2f5 0 1px, transparent 1px 32px);border-bottom:1px solid #9faeba}#chart div{background:#08796d;flex:1;max-width:36px;border-radius:4px 4px 0 0}.change{display:grid;grid-template-columns:75px 1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #dfe6ed;overflow-wrap:anywhere}#unavailable{overflow-wrap:anywhere}#changes{max-height:400px;overflow:auto}@media(max-width:600px){.change{grid-template-columns:1fr}.stats b{font-size:20px}}.health{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #dfe6ed;flex-wrap:wrap}.fields{display:grid;gap:5px;min-width:0}.fields input+input{font-size:13px;background:#f6fafb}.guide{background:#dff5ef;border-color:#b3dfd4}.guide strong{color:#006c60}#roomFilter{max-width:185px}.bar svg{flex-shrink:0}#notice:empty{margin:0}nav{gap:15px}@media(max-width:600px){nav{gap:9px;font-size:13px}.fields{grid-column:2}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1;width:100%}.toolbar select{width:100%;min-width:0}.bar{font-size:16px}.line h1{font-size:22px}}.roomOrigin{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#37625e;gap:6px;flex-wrap:wrap}.roomOrigin button{padding:3px 7px;font-size:12px}.entity{padding:16px 3px}.entity:has(input:checked){background:#f1faf7}.panel{box-shadow:0 3px 12px #16324808}.panel,.guide{border-radius:12px}.health span{text-align:right;overflow-wrap:anywhere}#suggestions p{border-left:3px solid #d98421;padding:9px 14px;background:#fff8e9}#areaSummary{font-size:13px;font-weight:600;color:#14635a}#areasInfo{margin:8px 0;color:#446079;font-size:13px}@media(max-width:600px){.health span{text-align:left}.fields input{width:100%}}#historyDiff,#delta,#actions{max-height:42vh;overflow:auto;overflow-wrap:anywhere;padding-right:6px}
@@ -15,10 +15,10 @@
  .entity .fields{grid-column:1/-1;width:100%}.fields input{width:100%}
  .stats div{padding:9px}.stats b{font-size:21px}
 }
-#archiveTab label{min-width:0;max-width:100%}#healthSummary{padding:10px;background:#e2f4ef;border-radius:10px}#reportView{white-space:pre-wrap}</style>
+#archiveTab label{min-width:0;max-width:100%}#healthSummary{padding:10px;background:#e2f4ef;border-radius:10px}#reportView{white-space:pre-wrap}.matrixBox{overflow:auto}#matrix{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#matrix caption{text-align:left;font-weight:bold;margin:16px 0 8px}#matrix td,#matrix th{padding:10px;text-align:right;border-bottom:1px solid #dfe9ed}#matrix th{background:#e2f4ef}#matrix :is(th,td):first-child{text-align:left}#setup label,#setup select{min-width:0;max-width:100%}#setup p{overflow-wrap:anywhere}#capReason{border-left:4px solid #087f82;padding:10px;background:#eff8f7}#pickDevice{width:100%}@media(max-width:600px){#matrix td,#matrix th{font-size:13px;padding:6px}#setup button{overflow-wrap:anywhere}}</style>
 <header><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 256 256"><rect width="44" height="44" rx="60" fill="#10273c"/><path d="M37 121 L128 43 L219 121 M66 109 V201 H190 V109" stroke="#68e0c3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M100 134 V151 M128 106 V169 M156 127 V154" fill="none" stroke="white" stroke-width="15" stroke-linecap="round"/></svg>
- Alexa Local Bridge <small>V1.0 RC4</small><small class="push">Inventaire · Lecture seule</small></div>
-<nav><button data-tab="live">Suivi</button><button data-tab="devices" aria-current="true">Appareils</button><button data-tab="logs">Journaux</button><button data-tab="prefs">Réglages</button><button data-tab="healthTab">Diagnostic</button><button data-tab="reviewTab">Bilan</button><button data-tab="archiveTab">Historique</button></nav></header>
+ Alexa Local Bridge <small>V1.0 RC5</small><small class="push">Inventaire · Lecture seule</small></div>
+<nav><button data-tab="setup">Assistant</button><button data-tab="live">Suivi</button><button data-tab="devices" aria-current="true">Appareils</button><button data-tab="logs">Journaux</button><button data-tab="prefs">Réglages</button><button data-tab="healthTab">Diagnostic</button><button data-tab="reviewTab">Bilan</button><button data-tab="archiveTab">Historique</button></nav></header>
 <main><p id="notice" role="status"></p>
 <section id="reviewTab" hidden>
 <h1>Bilan du projet</h1>
@@ -52,7 +52,7 @@
 <button id="apply" class="cta">Importer la liste</button> <small>Remplace la liste courante. Sauvegarde ton projet avant l’import.</small><p id="importError" role="alert"></p></details>
 <div class="grid"><article class="panel"><div class="line toolbar"><input id="query" type="search" placeholder="Rechercher un appareil" aria-label="Recherche"><datalist id="roomList"></datalist><select id="roomFilter" aria-label="Pièce"></select><select id="domain" aria-label="Type"></select></div>
 <div class="line"><strong id="count"></strong><button class="push" id="clear">Tout décocher</button></div><p class="hint">Modifie le nom vocal et la pièce. Les pièces de HA sont reprises automatiquement. Une modification manuelle reste prioritaire.</p><div id="areaSummary"></div><p id="areasInfo">Les pièces restent locales au projet. Aucun groupe Alexa n’est modifié.</p><div id="rows"></div></article>
-<aside class="panel"><h2>Configuration YAML</h2><p class="hint">Fragment à fusionner sous <code>alexa.smart_home</code>. Conserve les filtres et noms déjà en place.</p><label><input id="events" type="checkbox"> Événements proactifs vérifiés</label><p id="msg" role="alert"></p><pre id="preview"></pre><div class="line"><button class="cta" id="download">Télécharger le YAML</button><button id="clip">Copier</button></div><p class="hint">Vérifie les identifiants et les doublons avec ton YAML existant avant de redémarrer HA.</p></aside></div>
+<aside class="panel"><h2>Configuration YAML</h2><label>Format <select id="format"><option value="fragment">Fragment sous alexa.smart_home</option><option value="section">Section alexa complète</option></select></label><small>La section complète convient uniquement si la clé alexa est absente. Export trié par pièce puis par nom.</small><p class="hint">Fragment à fusionner sous <code>alexa.smart_home</code>. Conserve les filtres et noms déjà en place.</p><label><input id="events" type="checkbox"> Événements proactifs vérifiés</label><p id="msg" role="alert"></p><pre id="preview"></pre><div class="line"><button class="cta" id="download">Télécharger le YAML</button><button id="clip">Copier</button></div><p class="hint">Vérifie les identifiants et les doublons avec ton YAML existant avant de redémarrer HA.</p></aside></div>
 </section>
 <section id="logs" hidden><h1>Journaux CloudWatch</h1><article class="panel"><h2>Importer des événements V0.5</h2><p>Texte brut ou JSON, jusqu’à 10 Mo. Les requêtes ayant le même identifiant sont comptées une seule fois.</p><div class="line"><input type="file" id="logfile" aria-label="Journal local"><button id="example">Simuler 3 appels</button></div><p id="logstatus" role="status"></p><div class="stats" id="stats"></div></article><article class="panel"><h2>Erreurs par statut HTTP</h2><div id="suggestions"></div><div id="loglist">Aucun journal importé.</div><p class="hint">Le p95 indique la durée sous laquelle se situent au moins 95 % des mesures. Seuil des appels lents fixé à 4 secondes. Les appels sans journal final ne sont pas comptés.</p></article></section>
 <section id="prefs" hidden><h1>Réglages du projet</h1><article class="panel"><h2>Accueil vocal et événements</h2><label>Langue <select id="locale"><option>fr-FR</option><option>fr-CA</option><option>en-GB</option><option>de-DE</option><option>en-US</option></select></label><label>Passerelle d’événements <select id="region"><option value="eu">Europe</option><option value="na">Amérique du Nord</option><option value="fe">Extrême-Orient</option></select></label><label><input type="checkbox" id="addEvents"> Inclure les paramètres des événements dans le YAML</label><p>Les identifiants sont référencés avec <code>!secret</code>. Conserve les valeurs dans secrets.yaml sur Home Assistant. Si les paramètres sont déjà présents, évite de les dupliquer.</p></article><article class="panel"><h2>Conservation des données</h2><p>Le projet JSON contient les noms et identifiants des appareils, les sélections et les réglages. Il ne contient pas les journaux. Enregistre le projet dans l’application avant de quitter. Une seule sélection est partagée entre les administrateurs. Exporte régulièrement une copie privée.</p><button id="reset">Recharger la démonstration</button></article></section><section id="healthTab" hidden><h1>Diagnostic du module</h1><article class="panel"><div class="line"><h2>Services locaux</h2><button id="diagnose" class="push">Actualiser</button></div><p id="healthSummary"></p><div id="health" role="status"></div><p class="hint">Les contrôles portent sur le module et Home Assistant. AWS, Cloudflare et le compte Alexa ne sont pas interrogés.</p></article><article class="panel"><h2>Rapport de diagnostic</h2><p>Indicateurs agrégés du dernier contrôle local. Vérifie le contenu avant de le partager.</p><pre id="reportView"></pre><button id="reportExport" disabled>Télécharger le JSON</button></article><article class="panel"><h2>Récupération du projet</h2><p>Chaque enregistrement conserve la version précédente. Charge-la pour la vérifier avant de confirmer son remplacement.</p><button id="previous" disabled>Charger la version précédente</button></article></section><section id="archiveTab" hidden>
@@ -67,13 +67,35 @@
 </article>
 <article class="panel"><h2>Reprendre les valeurs de A</h2>
 <p>Restauration partielle sur les appareils communs au projet ouvert et à A. Les autres appareils restent intacts.</p>
-<label><input type="checkbox" id="takeNames"> Noms vocaux</label>
+<label><input type="checkbox" id="takeOrigin"> Origine des équipements</label><label><input type="checkbox" id="takeNames"> Noms vocaux</label>
 <label><input type="checkbox" id="takeRooms"> Pièces et choix manuels</label>
 <label><input type="checkbox" id="takeEnabled"> Sélection des appareils</label>
 <label><input type="checkbox" id="takeSettings"> Langue, région et option d’envoi des événements dans le YAML</label>
 <div class="line"><button id="partial">Reprendre les champs cochés</button><button id="whole">Charger tout A</button></div>
 <p>Le suivi se met en pause. Examine les changements dans Bilan avant de confirmer l’écriture.</p>
 </article></section>
+<section id="setup" hidden>
+<h1>Assistant des équipements</h1>
+<article class="panel">
+<div class="line"><h2>1 · Choisir une pièce</h2><button id="refreshSetup" class="push">Recalculer le bilan</button></div>
+<p id="setupTime"></p>
+<div class="line"><label>Pièce <select id="scopeRoom"></select></label>
+<label>Origine <select id="scopeOrigin"><option value="">Toutes</option><option value="unknown">Non précisée</option><option value="zigbee">Zigbee2MQTT</option><option value="tuya">Tuya Local</option><option value="other">Autre</option></select></label></div>
+<div class="matrixBox"><table id="matrix"><caption>Compatibilité estimée dans ce filtre</caption><thead><tr><th>Origine déclarée</th><th>Total</th><th>Cochés</th><th>Candidats</th><th>À vérifier</th><th>Bloqués</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+<small>Contrôles de classe, d’état, de capacités et de validation des actions. Les noms sont contrôlés séparément dans Bilan. Une commande vocale reste nécessaire pour confirmer la compatibilité Alexa.</small>
+</article>
+<article class="panel">
+<h2>2 · Vérifier un appareil</h2>
+<label>Entité <select id="pickDevice"></select></label>
+<div id="deviceCard">
+<p id="capList"></p><p id="capReason" role="status"></p>
+<label>Intégration dans HA <select id="deviceOrigin"></select></label>
+<div class="line"><button id="useName"></button><button id="toggleDevice"></button><button id="editDevice">Modifier sa fiche</button></div>
+</div></article>
+<article class="panel"><h2>3 · Contrôler les changements</h2>
+<div class="line"><button id="clearRoom">Décocher la sélection filtrée de cette pièce</button><button id="setupReview" class="cta">Ouvrir le bilan</button></div>
+<small>Les actions dans cet assistant modifient le brouillon. Aucune commande physique n’est envoyée.</small></article>
+</section>
 </main>
 <script>
 'use strict';
@@ -109,14 +131,14 @@ function differences(before,after){
  const show=v=>v===true?'oui':v===false?'non':v||'—';
  function compare(a,b,fields,label){
   for(const [key,title] of Object.entries(fields)){
-   if(a[key]!==b[key])changes.push(label+title+' · '+show(a[key])+' → '+show(b[key]));
+   if(a[key]!==b[key]){const display=v=>key==='origin'?origins[v]||origins.unknown:show(v);changes.push(label+title+' · '+display(a[key])+' → '+display(b[key]))}
   }
  }
  compare(before||{},after,{locale:'Langue',region:'Région',events_verified:'Événements vérifiés',addEvents:'Événements YAML'},'');
  for(const x of after.entities){
   const was=old.get(x.id);
   if(!was)changes.push('+ '+x.id+' · '+x.name+(x.enabled?' · sélectionnée':' · hors sélection'));
-  else compare(was,x,{enabled:'Sélection',name:'Nom',room:'Pièce',room_manual:'Pièce manuelle',actions_reviewed:'Actions vérifiées',device_class:'Classe'},x.id+' / ');
+  else compare(was,x,{enabled:'Sélection',name:'Nom',room:'Pièce',room_manual:'Pièce manuelle',actions_reviewed:'Actions vérifiées',device_class:'Classe',origin:'Origine'},x.id+' / ');
   old.delete(x.id);
  }
  for(const x of old.values())changes.push('− '+x.id+' · '+x.name+(x.enabled?' · auparavant sélectionnée':''));
@@ -140,7 +162,7 @@ function overview(){
  for(const [x,advice] of issues)task(x,advice);
  if(!box.children.length)box.append(el('p',!rows.length?'Aucun appareil sélectionné.':!snapshot.size?'Aucun conflit de nom. Lis les appareils pour vérifier les états.':'Aucun conflit de nom ni état en anomalie dans les données disponibles.'));
  const err=$('msg').textContent;
- $('fix').textContent=err?'YAML bloqué · '+err:duplicates.length?'Les noms proches sont signalés à titre préventif.':'Le fragment passe les contrôles locaux.';
+ $('fix').textContent=err?'YAML bloqué · '+err:duplicates.length?'Les noms proches sont signalés à titre préventif.':'Le YAML passe les contrôles locaux.';
  $('fixButton').hidden=!err;
  $('fixButton').onclick=()=>{
   const id=err.split(' · ')[1];
@@ -164,7 +186,7 @@ $('goBack').onclick=()=>tab('devices');
 
 function safeReport(d){
  return {
-  version:'1.0.0-rc4',
+  version:'1.0.0-rc5',
   connexion:d.status==='En direct'?'active':'à vérifier',
   pieces:d.areas==='Synchronisé'?'synchronisées':'à vérifier',
   stockage:['ok','invalid','read_only'].includes(d.storage)?d.storage:'inconnu',
@@ -187,7 +209,7 @@ async function loadHistory(){
  resetComparison();
  const id=historyCycle;
  for(const k of ['sourceA','sourceB'])$(k).replaceChildren();
- for(const k of ['takeNames','takeRooms','takeSettings','takeEnabled'])$(k).checked=false;
+ for(const k of ['takeOrigin','takeNames','takeRooms','takeSettings','takeEnabled'])$(k).checked=false;
  $('historyInfo').textContent='Lecture…';
  try{
   const {entries,limit}=await archiveRead('');
@@ -213,6 +235,7 @@ function recoverFields(now,source,opts){
   const y=lookup.get(x.id),out={...x};
   if(!y)return out;
   if(opts.names)out.name=y.name;
+  if(opts.origin)out.origin=y.origin;
   if(opts.rooms){out.room=y.room;out.room_manual=y.room_manual}
   if(opts.enabled)out.enabled=y.enabled;
   return out;
@@ -240,7 +263,7 @@ $('compareHistory').onclick=async()=>{
 async function prepareRestore(full){
  const key=$('sourceA').value;
  if(!key||saving||revision===null)return note('Choisis une sauvegarde après chargement du projet.');
- const opts={names:$('takeNames').checked,rooms:$('takeRooms').checked,enabled:$('takeEnabled').checked,settings:$('takeSettings').checked};
+ const opts={origin:$('takeOrigin').checked,names:$('takeNames').checked,rooms:$('takeRooms').checked,enabled:$('takeEnabled').checked,settings:$('takeSettings').checked};
  if(!full&&(demo||!Object.values(opts).some(Boolean)))return note('Ouvre un projet réel et coche au moins un champ.');
  resetComparison();
  const id=historyCycle;
@@ -261,9 +284,93 @@ async function prepareRestore(full){
 $('partial').onclick=()=>prepareRestore(false);
 $('whole').onclick=()=>prepareRestore(true);
 
+const origins={unknown:'Non précisée',zigbee:'Zigbee2MQTT',tuya:'Tuya Local',other:'Autre'};
+function assess(x,info,verified){
+ const domain=x.id.split('.')[0],errors=[],warnings=[];
+ if(classes[domain]&&!classes[domain].includes(x.device_class))errors.push('Classe non prise en charge par cet export');
+ if(['sensor','binary_sensor'].includes(domain)&&!verified)errors.push('Événements à valider dans Appareils');
+ if(['script','scene'].includes(domain)&&!x.actions_reviewed)errors.push('Actions à vérifier sur la fiche');
+ if(!info)warnings.push('Lance une lecture des appareils dans Appareils');
+ else{
+  if(['unknown','unavailable','Absente de HA'].includes(info.state))warnings.push('État à contrôler dans HA');
+  if(info.device_class&&info.device_class!==x.device_class)warnings.push('Classe modifiée, relis les appareils');
+  if(!info.capabilities?.length)warnings.push('Capacités à confirmer dans HA');
+ }
+ return {level:errors.length?'blocked':warnings.length?'check':'candidate',reasons:errors.concat(warnings)};
+}
+function suggestName(x,used){
+ const base={light:'Lampe',switch:'Prise',cover:'Volet',climate:'Thermostat',sensor:'Température',binary_sensor:'Détecteur',input_boolean:'Interrupteur',script:'Action',scene:'Ambiance'};
+ const d=x.id.split('.')[0];
+ const type=d==='switch'&&x.device_class!=='outlet'?'Interrupteur':base[d];
+ const stem=(type+' '+(x.room||x.id.split('.')[1].replaceAll('_',' '))).trim().slice(0,120);
+ let text=stem,n=2;
+ while(used.has(voiceKey(text)))text=stem+' '+n++;
+ return text;
+}
+function scoped(rows,room,origin){
+ return rows.filter(x=>(!room||(room==='-'?!x.room:x.room===room.slice(1)))&&(!origin||x.origin===origin));
+}
+function matrixFor(rows,map,verified){
+ const result=Object.fromEntries(Object.keys(origins).map(k=>[k,{total:0,enabled:0,check:0,blocked:0,candidate:0}]));
+ for(const x of rows){
+  const group=result[x.origin]||result.unknown;
+  group.total++;if(x.enabled)group.enabled++;
+  group[assess(x,map.get(x.id),verified).level]++;
+ }
+ return result;
+}
+function setupView(){
+ const room=$('scopeRoom').value,origin=$('scopeOrigin').value,selected=$('pickDevice').value;
+ const rooms=[...new Set(items.map(x=>x.room).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ $('scopeRoom').replaceChildren(new Option('Toutes les pièces',''),new Option('Sans pièce','-'));
+ for(const r of rooms)$('scopeRoom').add(new Option(r,'r'+r));
+ $('scopeRoom').value=room==='-'||rooms.includes(room.slice(1))?room:'';
+ const rows=scoped(items,$('scopeRoom').value,origin);
+ $('setupTime').textContent=(demo?'Démonstration':linkState)+' · Recalcule après une nouvelle lecture. Les origines sont renseignées manuellement.';
+ const counts=matrixFor(rows,snapshot,$('events').checked);
+ $('matrixBody').replaceChildren();
+ for(const [k,v] of Object.entries(counts)){
+  if(origin&&origin!==k)continue;
+  const line=el('tr','');
+  for(const field of [origins[k],v.total,v.enabled,v.candidate,v.check,v.blocked])line.append(el('td',field));
+  $('matrixBody').append(line);
+ }
+ const picker=$('pickDevice');picker.replaceChildren();
+ for(const x of rows)picker.add(new Option((x.enabled?'✓ ':'')+x.name+' · '+x.id,x.id));
+ if(!rows.length)picker.add(new Option('Aucun équipement dans ce filtre',''));
+ const x=rows.find(v=>v.id===selected)||rows[0];
+ $('deviceCard').hidden=!x;
+ $('clearRoom').disabled=!$('scopeRoom').value||$('scopeRoom').value==='-'||!rows.some(x=>x.enabled);
+ $('clearRoom').onclick=()=>{
+  const active=scoped(items,$('scopeRoom').value,$('scopeOrigin').value).filter(v=>v.enabled);
+  if(!$('scopeRoom').value||$('scopeRoom').value==='-'||!active.length)return;
+  if(confirm('Décocher '+active.length+' appareil(s) dans '+$('scopeRoom').value.slice(1)+' ?')){
+    active.forEach(v=>v.enabled=false);render();setupView();
+  }
+ };
+ if(!x)return;
+ picker.value=x.id;
+ const info=snapshot.get(x.id),check=assess(x,info,$('events').checked);
+ $('capList').textContent=(x.room||'Sans pièce')+' · '+(info?.capabilities?.join(' · ')||'Capacités non renseignées');
+ $('capReason').textContent=({blocked:'Export bloqué',check:'À vérifier',candidate:'Candidat à tester'})[check.level]+(check.reasons.length?' · '+check.reasons.join(' · '):'');
+ const originBox=$('deviceOrigin');originBox.replaceChildren();
+ for(const [k,label] of Object.entries(origins))originBox.add(new Option(label,k));
+ originBox.value=x.origin;
+ originBox.onchange=()=>{x.origin=originBox.value;$('scopeOrigin').value='';render();setupView()};
+ const name=suggestName(x,new Set(items.filter(v=>v!==x).map(v=>voiceKey(v.name))));
+ $('useName').textContent='Proposer « '+name+' »';$('useName').disabled=name===x.name;
+ $('useName').onclick=()=>{if(confirm('Remplacer « '+x.name+' » par « '+name+' » ?')){x.name=name;render();setupView()}};
+ $('toggleDevice').textContent=x.enabled?'Décocher':'Sélectionner';
+ $('toggleDevice').disabled=!x.enabled&&check.level==='blocked';
+ $('toggleDevice').onclick=()=>{x.enabled=!x.enabled;render();setupView()};
+ $('editDevice').onclick=()=>locate(x.id);
+}
+$('scopeRoom').onchange=$('scopeOrigin').onchange=$('pickDevice').onchange=$('refreshSetup').onclick=setupView;
+$('setupReview').onclick=()=>tab('reviewTab');
+
 function note(t){$('notice').textContent=t}
 function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
-function tab(id){if(id==='archiveTab')loadHistory();if(id==='reviewTab')review();if(id==='healthTab')diagnostic();document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===id));note('')}
+function tab(id){if(id==='setup')setupView();if(id==='archiveTab')loadHistory();if(id==='reviewTab')review();if(id==='healthTab')diagnostic();document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===id));note('')}
 document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>tab(e.dataset.tab));
 function save(name,data){const a=el('a','');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function copy(id){try{await navigator.clipboard.writeText($(id).textContent);note('Copie effectuée.')}catch{let r=document.createRange();r.selectNodeContents($(id));let s=getSelection();s.removeAllRanges();s.addRange(r);note('Texte sélectionné. Copie-le avec Ctrl+C ou Cmd+C.')}}
@@ -275,7 +382,7 @@ function validate(rows){
  const id=r.id,d=String(id).split('.')[0];
  if(typeof id!=='string'||!Object.hasOwn(types,d)||!/^[a-z_]+\.[a-z0-9_]+$/.test(id)||ids.has(id)||typeof r.name!=='string'||typeof r.device_class!=='string')throw Error('Entrée invalide ou dupliquée, ligne '+(i+1));
  if(r.room!==undefined&&(typeof r.room!=='string'||r.room.length>80))throw Error('Pièce invalide');
- ids.add(id);return {id,room:(r.room||'').trim(),room_manual:r.room_manual===undefined?!!(r.room||'').trim():r.room_manual===true,name:r.name,device_class:r.device_class,enabled:r.enabled===true,actions_reviewed:r.actions_reviewed===true}
+ ids.add(id);return {id,origin:typeof r.origin==='string'&&Object.hasOwn(origins,r.origin)?r.origin:'unknown',room:(r.room||'').trim(),room_manual:r.room_manual===undefined?!!(r.room||'').trim():r.room_manual===true,name:r.name,device_class:r.device_class,enabled:r.enabled===true,actions_reviewed:r.actions_reviewed===true}
  })}
 function parse(t){return validate(t.split(/\r?\n/).filter(l=>l.trim()).map(l=>{let [id,dc,features,n]=l.split('|').map(v=>v.trim());return {id,device_class:dc,name:n||id.split('.').pop().replaceAll('_',' ')}}))}
 function install(rows,isDemo,meta=new Map()){snapshot=meta;if(!meta.size)linkState='En attente de lecture';items=rows;roomMenu();demo=isDemo;$('demo').hidden=!demo;$('query').value='';$('domain').replaceChildren(new Option('Tous les types',''));for(let d of new Set(items.map(x=>x.id.split('.')[0])))$('domain').add(new Option(types[d],d));render()}
@@ -297,17 +404,19 @@ function render(){
 function update(){let rows=items.filter(x=>x.enabled),names=new Set(),err=rows.length?'':'Sélectionne au moins une entité.';
  $('count').textContent=rows.length+' / '+items.length+' sélectionnés';
  for(let x of rows){let d=x.id.split('.')[0],n=x.name.trim().normalize('NFC').toLowerCase();
- if(!n||names.has(n)||/[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(n))err='Nom vide, invalide ou en double';
+ if(!n||x.name.length>255||names.has(n)||/[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(n))err='Nom vide, trop long, invalide ou en double';
  else if(classes[d]&&!classes[d].includes(x.device_class))err='Classe incompatible ou absente';
  else if(['sensor','binary_sensor'].includes(d)&&!$('events').checked)err='Vérifie les événements proactifs';
  else if(['script','scene'].includes(d)&&!x.actions_reviewed)err='Vérifie les actions';
  if(err){err+=' · '+x.id;break}names.add(n)}
+ rows.sort((a,b)=>a.room.localeCompare(b.room,'fr')||a.name.localeCompare(b.name,'fr')||a.id.localeCompare(b.id));
  let lines=['# Fragment sous alexa.smart_home','locale: '+$('locale').value];
  if($('addEvents').checked)lines.push('endpoint: "https://'+regions[$('region').value]+'.amazonalexa.com/v3/events"','client_id: !secret alexa_events_client_id','client_secret: !secret alexa_events_client_secret');
  lines.push('filter:','  include_entities:',...rows.map(x=>'    - '+x.id),'entity_config:',...rows.map(x=>'  '+x.id+':\n    name: '+JSON.stringify(x.name.trim())));
+ if($('format').value==='section')lines=['alexa:','  smart_home:',...lines.slice(1).map(l=>'    '+l.replaceAll('\n','\n    '))];
  yaml=err?'':(demo?'# DÉMONSTRATION — identifiants fictifs\n':'')+lines.join('\n')+'\n';$('preview').textContent=yaml;$('preview').hidden=!!err;$('msg').textContent=err;$('download').disabled=$('clip').disabled=!!err;guide()}
-$('clear').onclick=()=>{items.forEach(x=>x.enabled=false);render()};$('domain').onchange=$('query').oninput=render;for(let id of ['events','locale','region','addEvents'])$(id).onchange=update;
-$('download').onclick=()=>save(demo?'demonstration.yaml':'alexa.fragment.yaml',yaml);
+$('clear').onclick=()=>{items.forEach(x=>x.enabled=false);render()};$('domain').onchange=$('query').oninput=render;for(let id of ['format','events','locale','region','addEvents'])$(id).onchange=update;
+$('download').onclick=()=>save(demo?'demonstration.yaml':$('format').value==='section'?'alexa.section.yaml':'alexa.fragment.yaml',yaml);
 $('save').onclick=()=>save('alexa-projet.json',JSON.stringify({version:'1.0',demo,entities:items,events_verified:$('events').checked,locale:$('locale').value,region:$('region').value,addEvents:$('addEvents').checked},null,2));
 $('load').onclick=()=>$('project').click();
 $('project').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>3000000)throw Error();let p=JSON.parse(await f.text()),list=validate(p.entities);if(following)pauseLive();
@@ -344,7 +453,7 @@ function syncRooms(map){
  let changed=false;
  for(const x of items){const room=map.get(x.id)?.ha_room;
  if(!x.room_manual&&typeof room==='string'&&room!==x.room){x.room=room;changed=true}}
- if(changed){roomMenu($('roomFilter').value);render()}
+ if(changed){roomMenu($('roomFilter').value);render();if(!$('setup').hidden)setupView()}
 }
 function mergeInventory(rows,sim){
  const fresh=validate(rows),old=new Map((demo===sim?items:[]).map(x=>[x.id,x]));
@@ -354,13 +463,13 @@ function mergeInventory(rows,sim){
    const incoming=meta.get(row.id).ha_room;
    row.room_manual=prev?.room_manual===true;
    row.room=row.room_manual||typeof incoming!=='string'?(prev?.room||''):incoming;
-   if(prev){row.enabled=prev.enabled;row.name=prev.name;row.actions_reviewed=prev.actions_reviewed;old.delete(row.id)}
+   if(prev){row.origin=prev.origin;row.enabled=prev.enabled;row.name=prev.name;row.actions_reviewed=prev.actions_reviewed;old.delete(row.id)}
  }
  const missing=[...old.values()].filter(x=>x.enabled);
  if(missing.length&&!confirm(missing.length+' entité(s) sélectionnée(s) manquent dans HA. Les garder dans le projet ? Annuler laisse le projet intact.'))return false;
  for(const x of missing){fresh.push(x);meta.set(x.id,{state:'Absente de HA',features:'—'})}
  if(demo!==sim)$('events').checked=false;
- install(fresh,sim,meta);return true
+ install(fresh,sim,meta);if(!$('setup').hidden)setupView();return true
 }
 $('sync').disabled=!sessionKey;
 $('connection').textContent='Accès par Ingress. Lance une lecture pour charger les appareils.';
