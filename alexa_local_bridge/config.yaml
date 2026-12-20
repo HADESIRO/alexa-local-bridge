@@ -1,0 +1,16 @@
+name: Alexa Local Bridge
+url: https://github.com/HADESIRO/alexa-local-bridge
+version: "1.0.0-rc4"
+slug: alexa_local_bridge
+description: Inventaire, suivi local et préparation du YAML Alexa
+arch: [amd64, aarch64]
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+panel_admin: true
+panel_icon: mdi:home-sound-in
+options: {}
+schema: {}

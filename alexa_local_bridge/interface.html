@@ -1,0 +1,523 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Alexa Local Bridge · 1.0 RC4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172c41;font:15px/1.5 system-ui,sans-serif}header{background:#10273c;color:white}main,.bar,nav{max-width:1160px;margin:auto;padding:0 24px}.bar,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{padding-block:24px;font-size:19px;font-weight:650}.mark{background:#68e0c3;color:#123445;padding:3px 11px;border-radius:12px;font-size:23px}.push{margin-left:auto}nav{gap:20px}button,input,select,textarea{font:inherit;border:1px solid #c9d6df;padding:9px 13px;border-radius:9px;color:inherit;background:white;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#008b78}nav button{background:none;border:0;border-bottom:3px solid transparent;color:#bfd0de;border-radius:0;padding:10px 0}nav button[aria-current=true]{border-color:#65e8c7;color:white}.cta{background:#006c60;color:white;border-color:#006c60}button:disabled{opacity:.5;cursor:default}main{padding-bottom:40px}h1{font-size:30px;letter-spacing:-1px;margin:28px 0 15px}h2{font-size:18px;margin:0 0 12px}p{margin:7px 0 15px}small,.hint{font-size:13px;color:#51667a}.bar small{color:#b4d7da}.panel,details{background:white;border:1px solid #dfe6ed;border-radius:15px;padding:20px;margin-bottom:16px}summary{font-weight:650;color:#006c60}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}.grid>*{min-width:0}input[type=checkbox]{accent-color:#007667;width:18px;height:18px;vertical-align:middle}.entity{padding:14px 0;border-top:1px solid #e2e8ee;display:grid;grid-template-columns:auto 1fr 43%;gap:12px;align-items:center}.entity label{min-width:0;overflow-wrap:anywhere}.entity input[type=text]{min-width:0;width:100%}.entity small{display:block}.toolbar{margin-bottom:14px}.toolbar input{flex:1;min-width:100px}textarea,pre{font:13px/1.6 monospace;width:100%;overflow:auto;tab-size:2}pre{background:#10273c;color:#def6f3;padding:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.flag{background:#fff1cf;color:#76500c;padding:11px 15px;border-radius:9px;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats b{font-size:26px;display:block}.stats div{padding:15px;border-radius:12px;background:#e6f4f1}#msg{color:#9a3e17;font-weight:600;overflow-wrap:anywhere}#notice{color:#006c60}#loglist{max-height:380px;overflow:auto}#loglist div{padding:10px;border-bottom:1px solid #eee}code{overflow-wrap:anywhere}label{display:block;margin:7px 0}#rows{max-height:540px;overflow:auto}#preview{max-height:420px}button:focus-visible,input:focus-visible{outline:3px solid #38bda2}@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.bar,nav,main{padding-inline:13px}.entity{grid-template-columns:auto 1fr}.entity .fields input[type=text]{grid-column:1}.panel{padding:14px}nav{gap:14px}.push{margin-left:0}h1{font-size:25px}}
+#chart{display:flex;height:130px;align-items:flex-end;gap:4px;background:repeating-linear-gradient(#e9f2f5 0 1px, transparent 1px 32px);border-bottom:1px solid #9faeba}#chart div{background:#08796d;flex:1;max-width:36px;border-radius:4px 4px 0 0}.change{display:grid;grid-template-columns:75px 1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #dfe6ed;overflow-wrap:anywhere}#unavailable{overflow-wrap:anywhere}#changes{max-height:400px;overflow:auto}@media(max-width:600px){.change{grid-template-columns:1fr}.stats b{font-size:20px}}.health{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #dfe6ed;flex-wrap:wrap}.fields{display:grid;gap:5px;min-width:0}.fields input+input{font-size:13px;background:#f6fafb}.guide{background:#dff5ef;border-color:#b3dfd4}.guide strong{color:#006c60}#roomFilter{max-width:185px}.bar svg{flex-shrink:0}#notice:empty{margin:0}nav{gap:15px}@media(max-width:600px){nav{gap:9px;font-size:13px}.fields{grid-column:2}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1;width:100%}.toolbar select{width:100%;min-width:0}.bar{font-size:16px}.line h1{font-size:22px}}.roomOrigin{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#37625e;gap:6px;flex-wrap:wrap}.roomOrigin button{padding:3px 7px;font-size:12px}.entity{padding:16px 3px}.entity:has(input:checked){background:#f1faf7}.panel{box-shadow:0 3px 12px #16324808}.panel,.guide{border-radius:12px}.health span{text-align:right;overflow-wrap:anywhere}#suggestions p{border-left:3px solid #d98421;padding:9px 14px;background:#fff8e9}#areaSummary{font-size:13px;font-weight:600;color:#14635a}#areasInfo{margin:8px 0;color:#446079;font-size:13px}@media(max-width:600px){.health span{text-align:left}.fields input{width:100%}}#historyDiff,#delta,#actions{max-height:42vh;overflow:auto;overflow-wrap:anywhere;padding-right:6px}
+#delta li,.task{border-bottom:1px solid #dfe9ed;padding:10px 0}
+.task{display:flex;align-items:center;gap:14px}.task button{color:#006c60;overflow-wrap:anywhere}
+#reviewLink{background:#e2f4ef;border-left:4px solid #006c60;padding:12px}
+@media(max-width:600px){
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ nav button{font-size:14px}button,input:not([type=checkbox]),select{min-height:44px}
+ input,select,textarea{font-size:16px}
+ .task{display:grid;gap:6px}.line>*{min-width:0;overflow-wrap:anywhere}
+ .line>button{flex:1 1 140px}.panel,.grid>*,.stats>*,.entity>*,.fields{min-width:0;overflow-wrap:anywhere}
+ .entity .fields{grid-column:1/-1;width:100%}.fields input{width:100%}
+ .stats div{padding:9px}.stats b{font-size:21px}
+}
+#archiveTab label{min-width:0;max-width:100%}#healthSummary{padding:10px;background:#e2f4ef;border-radius:10px}#reportView{white-space:pre-wrap}</style>
+<header><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 256 256"><rect width="44" height="44" rx="60" fill="#10273c"/><path d="M37 121 L128 43 L219 121 M66 109 V201 H190 V109" stroke="#68e0c3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M100 134 V151 M128 106 V169 M156 127 V154" fill="none" stroke="white" stroke-width="15" stroke-linecap="round"/></svg>
+ Alexa Local Bridge <small>V1.0 RC4</small><small class="push">Inventaire · Lecture seule</small></div>
+<nav><button data-tab="live">Suivi</button><button data-tab="devices" aria-current="true">Appareils</button><button data-tab="logs">Journaux</button><button data-tab="prefs">Réglages</button><button data-tab="healthTab">Diagnostic</button><button data-tab="reviewTab">Bilan</button><button data-tab="archiveTab">Historique</button></nav></header>
+<main><p id="notice" role="status"></p>
+<section id="reviewTab" hidden>
+<h1>Bilan du projet</h1>
+<article class="panel">
+<h2 id="summary"></h2><p id="reviewLink"></p>
+<div class="line"><button id="goLive">Actualiser le suivi</button><button id="goDiag">Diagnostic des services</button></div>
+<small>Contrôle local des appareils cochés. La disponibilité d’Alexa, d’OAuth et du tunnel reste à tester séparément.</small>
+<div id="actions"></div><p id="fix"></p><button id="fixButton">Voir la correction</button>
+</article>
+<article class="panel"><h2 id="deltaTitle"></h2>
+<p>Comparaison avec le projet HAOS chargé ou enregistré dans cet onglet. Le fichier YAML actif reste inchangé.</p>
+<ul id="delta"></ul>
+<div class="line"><button id="goBack">Retour aux appareils</button><button class="cta" id="commit" disabled>Confirmer l’enregistrement</button></div>
+</article></section>
+<section id="live" hidden><h1>Suivi des équipements</h1>
+<article class="panel"><div class="line"><strong id="liveStatus">Suivi inactif</strong><button class="cta push" id="startLive">Lire et suivre</button><button id="pause" disabled>Pause</button></div><p class="hint">La lecture actualise aussi la sélection pour les identifiants déjà connus. Les nouvelles entités restent décochées.</p><div id="kpis" class="stats"></div><p id="unavailable"></p></article>
+<article class="panel"><h2>Temps aller-retour vers Home Assistant</h2><div id="chart"></div><p class="hint" id="legend">Mesures WebSocket en millisecondes.</p></article>
+<article class="panel"><h2>Changements d’état</h2><div id="changes">Lance le suivi pour consulter les changements.</div></article></section>
+<section id="devices">
+<div class="line"><h1>Sélection pour Alexa</h1><button class="cta push" id="persist" disabled>Vérifier et enregistrer</button><button id="inspect">Voir le bilan</button><button id="save">Exporter le projet</button><button id="load">Ouvrir un projet</button><input id="project" type="file" accept=".json" hidden></div>
+<article class="panel guide"><div class="line"><strong>Configuration guidée</strong><button class="push" id="stepButton">Commencer</button></div><span id="step"></span></article><article class="panel"><div class="line"><strong>Home Assistant</strong><button class="cta push" id="sync">Lire les appareils</button></div><p id="connection" role="status"></p><small>Les nouveaux appareils restent décochés. Les noms personnalisés sont conservés à chaque lecture.</small></article><p class="flag" id="demo">Démonstration avec des appareils fictifs. Importe ton inventaire pour commencer.</p>
+<details id="importer"><summary>Importer depuis Home Assistant</summary>
+<p>Dans Outils de développement → Modèle, colle ce modèle puis copie le résultat dans le champ suivant. Les données restent dans cette page.</p>
+<pre id="jinja">{% for s in states if s.domain in [&#x27;light&#x27;,&#x27;switch&#x27;,&#x27;cover&#x27;,&#x27;climate&#x27;,&#x27;sensor&#x27;,&#x27;binary_sensor&#x27;,&#x27;scene&#x27;,&#x27;script&#x27;,&#x27;input_boolean&#x27;] %}
+{% if s.domain != &#x27;sensor&#x27; or s.attributes.get(&#x27;device_class&#x27;) == &#x27;temperature&#x27; %}
+{{ s.entity_id }} | {{ s.attributes.get(&#x27;device_class&#x27;) or &#x27;-&#x27; }} | {{ s.attributes.get(&#x27;supported_features&#x27;,0) }} | {{ s.name | replace(&#x27;|&#x27;,&#x27; &#x27;) | replace(&#x27;\n&#x27;,&#x27; &#x27;) }}
+{% endif %}
+{% endfor %}
+</pre><button id="copy">Copier le modèle</button>
+<label>Résultat du modèle ou inventaire V0.4<textarea id="raw" rows="5" spellcheck="false" placeholder="light.salon | - | 44 | Lumière salon"></textarea></label>
+<button id="apply" class="cta">Importer la liste</button> <small>Remplace la liste courante. Sauvegarde ton projet avant l’import.</small><p id="importError" role="alert"></p></details>
+<div class="grid"><article class="panel"><div class="line toolbar"><input id="query" type="search" placeholder="Rechercher un appareil" aria-label="Recherche"><datalist id="roomList"></datalist><select id="roomFilter" aria-label="Pièce"></select><select id="domain" aria-label="Type"></select></div>
+<div class="line"><strong id="count"></strong><button class="push" id="clear">Tout décocher</button></div><p class="hint">Modifie le nom vocal et la pièce. Les pièces de HA sont reprises automatiquement. Une modification manuelle reste prioritaire.</p><div id="areaSummary"></div><p id="areasInfo">Les pièces restent locales au projet. Aucun groupe Alexa n’est modifié.</p><div id="rows"></div></article>
+<aside class="panel"><h2>Configuration YAML</h2><p class="hint">Fragment à fusionner sous <code>alexa.smart_home</code>. Conserve les filtres et noms déjà en place.</p><label><input id="events" type="checkbox"> Événements proactifs vérifiés</label><p id="msg" role="alert"></p><pre id="preview"></pre><div class="line"><button class="cta" id="download">Télécharger le YAML</button><button id="clip">Copier</button></div><p class="hint">Vérifie les identifiants et les doublons avec ton YAML existant avant de redémarrer HA.</p></aside></div>
+</section>
+<section id="logs" hidden><h1>Journaux CloudWatch</h1><article class="panel"><h2>Importer des événements V0.5</h2><p>Texte brut ou JSON, jusqu’à 10 Mo. Les requêtes ayant le même identifiant sont comptées une seule fois.</p><div class="line"><input type="file" id="logfile" aria-label="Journal local"><button id="example">Simuler 3 appels</button></div><p id="logstatus" role="status"></p><div class="stats" id="stats"></div></article><article class="panel"><h2>Erreurs par statut HTTP</h2><div id="suggestions"></div><div id="loglist">Aucun journal importé.</div><p class="hint">Le p95 indique la durée sous laquelle se situent au moins 95 % des mesures. Seuil des appels lents fixé à 4 secondes. Les appels sans journal final ne sont pas comptés.</p></article></section>
+<section id="prefs" hidden><h1>Réglages du projet</h1><article class="panel"><h2>Accueil vocal et événements</h2><label>Langue <select id="locale"><option>fr-FR</option><option>fr-CA</option><option>en-GB</option><option>de-DE</option><option>en-US</option></select></label><label>Passerelle d’événements <select id="region"><option value="eu">Europe</option><option value="na">Amérique du Nord</option><option value="fe">Extrême-Orient</option></select></label><label><input type="checkbox" id="addEvents"> Inclure les paramètres des événements dans le YAML</label><p>Les identifiants sont référencés avec <code>!secret</code>. Conserve les valeurs dans secrets.yaml sur Home Assistant. Si les paramètres sont déjà présents, évite de les dupliquer.</p></article><article class="panel"><h2>Conservation des données</h2><p>Le projet JSON contient les noms et identifiants des appareils, les sélections et les réglages. Il ne contient pas les journaux. Enregistre le projet dans l’application avant de quitter. Une seule sélection est partagée entre les administrateurs. Exporte régulièrement une copie privée.</p><button id="reset">Recharger la démonstration</button></article></section><section id="healthTab" hidden><h1>Diagnostic du module</h1><article class="panel"><div class="line"><h2>Services locaux</h2><button id="diagnose" class="push">Actualiser</button></div><p id="healthSummary"></p><div id="health" role="status"></div><p class="hint">Les contrôles portent sur le module et Home Assistant. AWS, Cloudflare et le compte Alexa ne sont pas interrogés.</p></article><article class="panel"><h2>Rapport de diagnostic</h2><p>Indicateurs agrégés du dernier contrôle local. Vérifie le contenu avant de le partager.</p><pre id="reportView"></pre><button id="reportExport" disabled>Télécharger le JSON</button></article><article class="panel"><h2>Récupération du projet</h2><p>Chaque enregistrement conserve la version précédente. Charge-la pour la vérifier avant de confirmer son remplacement.</p><button id="previous" disabled>Charger la version précédente</button></article></section><section id="archiveTab" hidden>
+<h1>Historique local</h1>
+<article class="panel">
+<div class="line"><h2>Versions du projet</h2><button id="refreshHistory" class="push">Actualiser</button></div>
+<p id="historyInfo" role="status"></p>
+<small>Les cinq projets précédents sont conservés à chaque enregistrement confirmé. Les brouillons ne sont pas sauvegardés automatiquement.</small>
+<div class="line"><label>Source A <select id="sourceA"></select></label><label>Comparer à B <select id="sourceB"></select></label>
+<button id="compareHistory">Comparer A → B</button></div>
+<p id="diffStatus" role="status"></p><ul id="historyDiff"></ul>
+</article>
+<article class="panel"><h2>Reprendre les valeurs de A</h2>
+<p>Restauration partielle sur les appareils communs au projet ouvert et à A. Les autres appareils restent intacts.</p>
+<label><input type="checkbox" id="takeNames"> Noms vocaux</label>
+<label><input type="checkbox" id="takeRooms"> Pièces et choix manuels</label>
+<label><input type="checkbox" id="takeEnabled"> Sélection des appareils</label>
+<label><input type="checkbox" id="takeSettings"> Langue, région et option d’envoi des événements dans le YAML</label>
+<div class="line"><button id="partial">Reprendre les champs cochés</button><button id="whole">Charger tout A</button></div>
+<p>Le suivi se met en pause. Examine les changements dans Bilan avant de confirmer l’écriture.</p>
+</article></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), types={light:'Éclairage',switch:'Interrupteur',input_boolean:'Virtuel',cover:'Volet',climate:'Thermostat',scene:'Scène',script:'Script',sensor:'Température',binary_sensor:'Détecteur'}, classes={cover:['blind','shade','curtain','awning','shutter'],sensor:['temperature'],binary_sensor:['door','window','motion','opening','presence','garage_door']},regions={eu:'api.eu',na:'api',fe:'api.fe'};
+const sample='light.salon | - | 44 | Lumière salon\nswitch.prise_bureau | outlet | 0 | Prise bureau\ncover.volet_salon | shutter | 15 | Volet salon\nclimate.bureau | - | 1 | Chauffage bureau\nsensor.salon | temperature | 0 | Température salon\nscene.lecture | - | 0 | Ambiance lecture';
+let items=[],demo=true,yaml='';
+let saving=false, baseline=null, linkState='En attente de lecture', reviewed=null;
+const voiceKey=name=>name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s’'‐‑–-]+/g,' ').trim();
+function audit(rows,states){
+ const groups=new Map(), issues=[];
+ for(const x of rows){
+  if(!x.enabled)continue;
+  const key=voiceKey(x.name);
+  if(key){
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(x);
+  }
+  const state=states.get(x.id)?.state;
+  const advice=new Map([
+   ['unknown','État inconnu. Contrôle la dernière valeur dans HA.'],
+   ['unavailable','Indisponible. Teste dans HA puis vérifie la liaison Zigbee ou Wi-Fi.'],
+   ['Absente de HA','Absente du relevé. Vérifie son identifiant et relis les appareils avant de la retirer.']
+  ]).get(state);
+  if(advice)issues.push([x,advice]);
+ }
+ return {issues,duplicates:[...groups.values()].filter(g=>g.length>1)};
+}
+function currentProject(){
+ return {version:'1.0',demo,entities:items,events_verified:$('events').checked,locale:$('locale').value,region:$('region').value,addEvents:$('addEvents').checked};
+}
+function differences(before,after){
+ const old=new Map((before?.entities||[]).map(x=>[x.id,x])), changes=[];
+ const show=v=>v===true?'oui':v===false?'non':v||'—';
+ function compare(a,b,fields,label){
+  for(const [key,title] of Object.entries(fields)){
+   if(a[key]!==b[key])changes.push(label+title+' · '+show(a[key])+' → '+show(b[key]));
+  }
+ }
+ compare(before||{},after,{locale:'Langue',region:'Région',events_verified:'Événements vérifiés',addEvents:'Événements YAML'},'');
+ for(const x of after.entities){
+  const was=old.get(x.id);
+  if(!was)changes.push('+ '+x.id+' · '+x.name+(x.enabled?' · sélectionnée':' · hors sélection'));
+  else compare(was,x,{enabled:'Sélection',name:'Nom',room:'Pièce',room_manual:'Pièce manuelle',actions_reviewed:'Actions vérifiées',device_class:'Classe'},x.id+' / ');
+  old.delete(x.id);
+ }
+ for(const x of old.values())changes.push('− '+x.id+' · '+x.name+(x.enabled?' · auparavant sélectionnée':''));
+ return changes;
+}
+function locate(id){
+ $('roomFilter').value=$('domain').value='';$('query').value=id;
+ tab('devices');render();$('rows').scrollIntoView({block:'center'});
+}
+function overview(){
+ const rows=items.filter(x=>x.enabled),{issues,duplicates}=audit(rows,snapshot);
+ $('summary').textContent=rows.length+' sélectionnée(s) · '+issues.length+' état(s) à vérifier · '+duplicates.length+' groupe(s) de noms proches';
+ $('reviewLink').textContent=demo?'Démonstration':linkState+(snapshot.size?' · dernier relevé conservé':' · états non vérifiés');
+ const box=$('actions');box.replaceChildren();
+ function task(x,msg){
+  const line=el('div',''),btn=el('button',x.id);
+  line.className='task';btn.onclick=()=>locate(x.id);
+  line.append(btn,el('span',msg));box.append(line);
+ }
+ for(const g of duplicates)for(const x of g)task(x,'« '+x.name+' » ressemble à « '+(x===g[0]?g[1]:g[0]).name+' ». Précise la pièce dans le nom vocal.');
+ for(const [x,advice] of issues)task(x,advice);
+ if(!box.children.length)box.append(el('p',!rows.length?'Aucun appareil sélectionné.':!snapshot.size?'Aucun conflit de nom. Lis les appareils pour vérifier les états.':'Aucun conflit de nom ni état en anomalie dans les données disponibles.'));
+ const err=$('msg').textContent;
+ $('fix').textContent=err?'YAML bloqué · '+err:duplicates.length?'Les noms proches sont signalés à titre préventif.':'Le fragment passe les contrôles locaux.';
+ $('fixButton').hidden=!err;
+ $('fixButton').onclick=()=>{
+  const id=err.split(' · ')[1];
+  if(id)locate(id);else tab('devices');
+  note(err.includes('actions')?'Examine le scénario avant de confirmer ses actions.':err.includes('événements')?'Teste la remontée spontanée avant de cocher la vérification des événements.':err.includes('Classe')?'Contrôle la classe dans HA ou retire cette entité de la sélection.':'Choisis des noms uniques et non vides pour les appareils cochés.');
+ };
+}
+function review(){
+ overview();
+ const delta=differences(baseline,currentProject());
+ $('deltaTitle').textContent=revision===null?'Référence HAOS inaccessible':!baseline?'Premier enregistrement':delta.length+' différence(s) avec le projet enregistré';
+ const list=$('delta');list.replaceChildren();
+ if(revision!==null)for(const change of delta)list.append(el('li',change));
+ reviewed=JSON.stringify(currentProject());
+ $('commit').disabled=saving||demo||revision===null||!items.length||!delta.length;
+}
+$('inspect').onclick=()=>tab('reviewTab');
+$('goLive').onclick=()=>{tab('live');$('sync').click()};
+$('goDiag').onclick=()=>tab('healthTab');
+$('goBack').onclick=()=>tab('devices');
+
+function safeReport(d){
+ return {
+  version:'1.0.0-rc4',
+  connexion:d.status==='En direct'?'active':'à vérifier',
+  pieces:d.areas==='Synchronisé'?'synchronisées':'à vérifier',
+  stockage:['ok','invalid','read_only'].includes(d.storage)?d.storage:'inconnu',
+  sauvegardes:Number.isInteger(d.versions)&&d.versions>=0&&d.versions<=5?d.versions:null,
+  inventaire:Number.isInteger(d.count)&&d.count>=0?d.count:null,
+  ping_ms:Number.isFinite(d.ping)&&d.ping>=0?Math.round(d.ping):null
+ };
+}
+let historyCycle=0;
+function resetComparison(){
+ ++historyCycle;
+ $('historyDiff').replaceChildren();$('diffStatus').textContent='';
+}
+async function archiveRead(path){
+ const r=await fetch('./history'+path,{cache:'no-store',redirect:'error',headers:{'X-Bridge-App':sessionKey},signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error();
+ return r.json();
+}
+async function loadHistory(){
+ resetComparison();
+ const id=historyCycle;
+ for(const k of ['sourceA','sourceB'])$(k).replaceChildren();
+ for(const k of ['takeNames','takeRooms','takeSettings','takeEnabled'])$(k).checked=false;
+ $('historyInfo').textContent='Lecture…';
+ try{
+  const {entries,limit}=await archiveRead('');
+  if(id!==historyCycle)return;
+  entries.forEach((v,i)=>{
+   const label='N−'+(i+1)+' · '+(v.saved?new Date(v.saved*1000).toLocaleString('fr-FR'):'date antérieure inconnue');
+   for(const k of ['sourceA','sourceB'])$(k).add(new Option(label,v.revision));
+  });
+  $('sourceB').add(new Option('Projet ouvert à l’écran',''));
+  $('sourceB').value='';
+  $('historyInfo').textContent=entries.length+' / '+limit+' versions précédentes. '+(entries.length?'N−1 est la plus récente.':'Deux enregistrements sont nécessaires.');
+ }catch{if(id===historyCycle)$('historyInfo').textContent='Historique inaccessible. Vérifie le stockage dans Diagnostic.'}
+}
+async function archived(key){
+ if(!key)throw Error();
+ const data=await archiveRead('/'+encodeURIComponent(key));
+ if(data.revision!==key||!data.project)throw Error();
+ return {...data.project,entities:validate(data.project.entities)};
+}
+function recoverFields(now,source,opts){
+ const lookup=new Map(source.entities.map(x=>[x.id,x]));
+ const next={...now,entities:now.entities.map(x=>{
+  const y=lookup.get(x.id),out={...x};
+  if(!y)return out;
+  if(opts.names)out.name=y.name;
+  if(opts.rooms){out.room=y.room;out.room_manual=y.room_manual}
+  if(opts.enabled)out.enabled=y.enabled;
+  return out;
+ })};
+ if(opts.settings){
+  next.locale=source.locale;next.region=source.region;next.addEvents=source.addEvents;
+  next.events_verified=false;
+ }
+ return next;
+}
+$('sourceA').onchange=$('sourceB').onchange=resetComparison;
+$('refreshHistory').onclick=loadHistory;
+$('compareHistory').onclick=async()=>{
+ resetComparison();
+ const id=historyCycle,a=$('sourceA').value,b=$('sourceB').value;
+ if(!a||a===b)return $('diffStatus').textContent='Choisis deux versions différentes.';
+ try{
+  const left=await archived(a),right=b?await archived(b):currentProject();
+  if(id!==historyCycle)return;
+  const delta=differences(left,right);
+  $('diffStatus').textContent=delta.length+' différence(s) de A vers B au moment de la comparaison.';
+  for(const s of delta)$('historyDiff').append(el('li',s));
+ }catch{if(id===historyCycle)$('diffStatus').textContent='Version inaccessible. Actualise la liste.'}
+};
+async function prepareRestore(full){
+ const key=$('sourceA').value;
+ if(!key||saving||revision===null)return note('Choisis une sauvegarde après chargement du projet.');
+ const opts={names:$('takeNames').checked,rooms:$('takeRooms').checked,enabled:$('takeEnabled').checked,settings:$('takeSettings').checked};
+ if(!full&&(demo||!Object.values(opts).some(Boolean)))return note('Ouvre un projet réel et coche au moins un champ.');
+ resetComparison();
+ const id=historyCycle;
+ try{
+  const source=await archived(key);
+  if(id!==historyCycle||saving||$('archiveTab').hidden)return;
+  const now=currentProject(),next=full?source:recoverFields(now,source,opts);
+  const n=differences(now,next).length;
+  if(!n)return note('Aucune modification applicable au projet ouvert.');
+  if(!confirm(n+' différence(s) avec le projet ouvert. Remplacer les valeurs à l’écran ? Les modifications non enregistrées de ces champs seront perdues.'))return;
+  if(following)pauseLive();
+  $('events').checked=next.events_verified;$('addEvents').checked=next.addEvents;
+  $('locale').value=next.locale;$('region').value=next.region;
+  install(validate(next.entities),false);tab('reviewTab');
+  note('Restauration préparée. Contrôle le bilan puis confirme pour enregistrer.');
+ }catch{note('Impossible de reprendre cette version. Actualise la liste.')}
+}
+$('partial').onclick=()=>prepareRestore(false);
+$('whole').onclick=()=>prepareRestore(true);
+
+function note(t){$('notice').textContent=t}
+function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
+function tab(id){if(id==='archiveTab')loadHistory();if(id==='reviewTab')review();if(id==='healthTab')diagnostic();document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===id));note('')}
+document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>tab(e.dataset.tab));
+function save(name,data){const a=el('a','');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function copy(id){try{await navigator.clipboard.writeText($(id).textContent);note('Copie effectuée.')}catch{let r=document.createRange();r.selectNodeContents($(id));let s=getSelection();s.removeAllRanges();s.addRange(r);note('Texte sélectionné. Copie-le avec Ctrl+C ou Cmd+C.')}}
+$('copy').onclick=()=>copy('jinja');$('clip').onclick=()=>copy('preview');
+function validate(rows){
+ if(!Array.isArray(rows)||!rows.length||rows.length>3000)throw Error('Entre 1 et 3 000 entités attendues.');
+ let ids=new Set();
+ return rows.map((r,i)=>{
+ const id=r.id,d=String(id).split('.')[0];
+ if(typeof id!=='string'||!Object.hasOwn(types,d)||!/^[a-z_]+\.[a-z0-9_]+$/.test(id)||ids.has(id)||typeof r.name!=='string'||typeof r.device_class!=='string')throw Error('Entrée invalide ou dupliquée, ligne '+(i+1));
+ if(r.room!==undefined&&(typeof r.room!=='string'||r.room.length>80))throw Error('Pièce invalide');
+ ids.add(id);return {id,room:(r.room||'').trim(),room_manual:r.room_manual===undefined?!!(r.room||'').trim():r.room_manual===true,name:r.name,device_class:r.device_class,enabled:r.enabled===true,actions_reviewed:r.actions_reviewed===true}
+ })}
+function parse(t){return validate(t.split(/\r?\n/).filter(l=>l.trim()).map(l=>{let [id,dc,features,n]=l.split('|').map(v=>v.trim());return {id,device_class:dc,name:n||id.split('.').pop().replaceAll('_',' ')}}))}
+function install(rows,isDemo,meta=new Map()){snapshot=meta;if(!meta.size)linkState='En attente de lecture';items=rows;roomMenu();demo=isDemo;$('demo').hidden=!demo;$('query').value='';$('domain').replaceChildren(new Option('Tous les types',''));for(let d of new Set(items.map(x=>x.id.split('.')[0])))$('domain').add(new Option(types[d],d));render()}
+function reset(){if(following)pauseLive();let list=parse(sample);list[0].enabled=list[1].enabled=true;$('events').checked=$('addEvents').checked=false;$('locale').value='fr-FR';$('region').value='eu';install(list,true);tab('devices')}
+$('reset').onclick=()=>{if(confirm('Remplacer le projet par la démonstration ?'))reset()};
+$('apply').onclick=()=>{try{let list=parse($('raw').value);if(following)pauseLive();$('events').checked=false;install(list,false);$('raw').value='';$('importError').textContent='';$('importer').open=false;note(list.length+' entités importées. Aucune sélection automatique.')}catch(e){$('importError').textContent=e.message}};
+function render(){
+ $('areaSummary').textContent=new Set(items.map(x=>x.room).filter(Boolean)).size+' pièce(s) · '+items.filter(x=>x.room_manual).length+' choix manuels';
+ let box=$('rows');box.replaceChildren();
+ for(const x of items){let d=x.id.split('.')[0];if(!matchesRoom(x)||$('domain').value&&$('domain').value!==d||!(x.id+' '+x.name).toLowerCase().includes($('query').value.toLowerCase()))continue;
+ let row=el('div',''),check=el('input',''),label=el('label',types[d]),input=el('input','');row.className='entity';check.type='checkbox';check.id='c_'+x.id;check.checked=x.enabled;label.htmlFor=check.id;label.append(el('small',x.id));let info=snapshot.get(x.id);if(info){let line=el('small',info.state+' · classe '+x.device_class+' · fonctions '+info.features);line.id='state_'+x.id;label.append(line);if(info.name&&info.name!==x.name)label.append(el('small','HA : '+info.name))}input.type='text';input.value=x.name;input.setAttribute('aria-label','Nom vocal '+x.id);input.oninput=()=>{x.name=input.value;update()};check.onchange=()=>{x.enabled=check.checked;update()};const fields=el('div',''),room=el('input','');fields.className='fields';room.type='text';room.placeholder='Pièce du projet';room.maxLength=80;room.value=x.room;room.setAttribute('list','roomList');room.setAttribute('aria-label','Pièce '+x.id);room.onchange=()=>{x.room_manual=true;x.room=room.value.trim();room.value=x.room;const filter=$('roomFilter').value;roomMenu(filter);render()};fields.append(input,room);
+ const origin=el('div','');origin.className='roomOrigin';
+ origin.append(el('span',x.room_manual?'Personnalisée':x.room?'Home Assistant':'Sans pièce'));
+ if(x.room_manual){const back=el('button','Suivre HA');back.disabled=typeof info?.ha_room!=='string';back.onclick=()=>{x.room_manual=false;x.room=info.ha_room;roomMenu($('roomFilter').value);render()};origin.append(back)}
+ fields.append(origin);row.append(check,label,fields);box.append(row);
+ if(['scene','script'].includes(d)){let a=el('label',' Actions vérifiées pour '+x.id),b=el('input','');b.type='checkbox';b.checked=x.actions_reviewed;b.onchange=()=>{x.actions_reviewed=b.checked;update()};a.prepend(b);box.append(a)}
+ }if(!box.children.length)box.append(el('p','Aucun résultat.'));update()
+}
+function update(){let rows=items.filter(x=>x.enabled),names=new Set(),err=rows.length?'':'Sélectionne au moins une entité.';
+ $('count').textContent=rows.length+' / '+items.length+' sélectionnés';
+ for(let x of rows){let d=x.id.split('.')[0],n=x.name.trim().normalize('NFC').toLowerCase();
+ if(!n||names.has(n)||/[\x00-\x1f\x7f-\x9f\u2028\u2029]/.test(n))err='Nom vide, invalide ou en double';
+ else if(classes[d]&&!classes[d].includes(x.device_class))err='Classe incompatible ou absente';
+ else if(['sensor','binary_sensor'].includes(d)&&!$('events').checked)err='Vérifie les événements proactifs';
+ else if(['script','scene'].includes(d)&&!x.actions_reviewed)err='Vérifie les actions';
+ if(err){err+=' · '+x.id;break}names.add(n)}
+ let lines=['# Fragment sous alexa.smart_home','locale: '+$('locale').value];
+ if($('addEvents').checked)lines.push('endpoint: "https://'+regions[$('region').value]+'.amazonalexa.com/v3/events"','client_id: !secret alexa_events_client_id','client_secret: !secret alexa_events_client_secret');
+ lines.push('filter:','  include_entities:',...rows.map(x=>'    - '+x.id),'entity_config:',...rows.map(x=>'  '+x.id+':\n    name: '+JSON.stringify(x.name.trim())));
+ yaml=err?'':(demo?'# DÉMONSTRATION — identifiants fictifs\n':'')+lines.join('\n')+'\n';$('preview').textContent=yaml;$('preview').hidden=!!err;$('msg').textContent=err;$('download').disabled=$('clip').disabled=!!err;guide()}
+$('clear').onclick=()=>{items.forEach(x=>x.enabled=false);render()};$('domain').onchange=$('query').oninput=render;for(let id of ['events','locale','region','addEvents'])$(id).onchange=update;
+$('download').onclick=()=>save(demo?'demonstration.yaml':'alexa.fragment.yaml',yaml);
+$('save').onclick=()=>save('alexa-projet.json',JSON.stringify({version:'1.0',demo,entities:items,events_verified:$('events').checked,locale:$('locale').value,region:$('region').value,addEvents:$('addEvents').checked},null,2));
+$('load').onclick=()=>$('project').click();
+$('project').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>3000000)throw Error();let p=JSON.parse(await f.text()),list=validate(p.entities);if(following)pauseLive();
+ $('events').checked=p.events_verified===true;$('addEvents').checked=p.addEvents===true;$('locale').value=p.locale||'fr-FR';if(!$('locale').value)$('locale').value='fr-FR';$('region').value=Object.hasOwn(regions,p.region)?p.region:'eu';install(list,p.demo===true);note('Projet chargé.')}catch{note('Projet non reconnu ou trop volumineux.')}finally{e.target.value=''}};
+function report(text,title){
+ let seen=new Set(),times=[],total=0,errors=0,groups=new Map(),causes=new Set();
+ function read(o,depth=0){if(!o||depth>12)return;
+ if(typeof o==='string'){if(!o.includes('ALB05')||!o.includes('{'))return;try{read(JSON.parse(o.slice(o.indexOf('{'))),depth+1)}catch{}return}
+ if(Array.isArray(o)){for(let r of o)read(r,depth+1);return}
+ if(o.version!=='0.5.0'||!['ALB05OK','ALB05FAIL'].includes(o.signal)){read(o.events??o.message??o['@message'],depth+1);return}
+ if(o.request_id){if(seen.has(o.request_id))return;seen.add(o.request_id)}total++;
+ if(Number.isFinite(o.duration_ms)&&o.duration_ms>=0&&o.duration_ms<=900000)times.push(o.duration_ms);
+ if(o.signal==='ALB05FAIL'){errors++;
+ if(o.outcome==='cloudflare_challenge')causes.add('Challenge Cloudflare détecté. Vérifier la règle et le chemin concernés dans les événements de sécurité.');
+ else if(o.status===403)causes.add('Accès refusé. Corréler l’heure avec les événements Cloudflare et les journaux HA avant de modifier le pare-feu.');
+ else if(o.status===401||['invalid_scope','missing_token'].includes(o.outcome))causes.add('Authentification à vérifier dans Account Linking et dans les journaux de Home Assistant.');
+ else if(o.outcome==='ha_error')causes.add('Home Assistant a renvoyé une erreur Alexa. Vérifier la disponibilité de l’appareil et les commandes prises en charge.');
+ else if(['timeout','gateway','network','deadline'].includes(o.outcome))causes.add('Vérifier la liaison HTTPS et l’état réel de l’appareil avant de répéter la commande.');
+ else if(o.outcome==='configuration')causes.add('Vérifier BASE_URL et EXPECTED_HA_HOST dans Lambda.');
+ let k=Number.isInteger(o.status)&&o.status>=100&&o.status<600?'HTTP '+o.status:'Sans statut HTTP';groups.set(k,(groups.get(k)||0)+1)}
+ }
+ try{read(JSON.parse(text))}catch{for(let line of text.split('\n'))read(line)}
+ $('suggestions').replaceChildren(...Array.from(causes,t=>el('p',t)));times.sort((a,b)=>a-b);$('stats').replaceChildren();$('loglist').replaceChildren();$('logstatus').textContent=total?title+' · '+times.length+' durées exploitables':'Aucun appel V0.5 reconnu. Vérifie le fichier.';
+ if(!total){$('loglist').textContent='Données indisponibles.';return}
+ for(let [label,n] of [['Appels',total],['Erreurs',errors],['≥ 4 s',times.filter(t=>t>=4000).length],['P95 (ms)',times.length?Math.round(times[Math.ceil(times.length*.95)-1]):'—']]){let card=el('div',label);card.append(el('b',n));$('stats').append(card)}
+ for(let [k,n] of groups)$('loglist').append(el('div',k+' · '+n+' erreur(s)'));if(!errors)$('loglist').textContent='Aucune erreur parmi les appels reconnus.'
+}
+$('example').onclick=()=>report("{\"version\":\"0.5.0\",\"request_id\":\"sim1\",\"signal\":\"ALB05OK\",\"status\":200,\"duration_ms\":252.1}\n{\"version\":\"0.5.0\",\"request_id\":\"sim2\",\"signal\":\"ALB05FAIL\",\"status\":403,\"duration_ms\":402.7}\n{\"version\":\"0.5.0\",\"request_id\":\"sim3\",\"signal\":\"ALB05OK\",\"status\":200,\"duration_ms\":4140.0}\n",'Simulation');
+$('logfile').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>10000000)throw Error();report(await f.text(),'Fichier local')}catch{report('','');$('logstatus').textContent='Lecture impossible ou fichier supérieur à 10 Mo.'}finally{e.target.value=''}};
+const sessionKey='1.0';
+
+let snapshot=new Map();
+function syncRooms(map){
+ let changed=false;
+ for(const x of items){const room=map.get(x.id)?.ha_room;
+ if(!x.room_manual&&typeof room==='string'&&room!==x.room){x.room=room;changed=true}}
+ if(changed){roomMenu($('roomFilter').value);render()}
+}
+function mergeInventory(rows,sim){
+ const fresh=validate(rows),old=new Map((demo===sim?items:[]).map(x=>[x.id,x]));
+ const meta=new Map(rows.map(x=>[x.id,x]));
+ for(const row of fresh){
+   const prev=old.get(row.id);
+   const incoming=meta.get(row.id).ha_room;
+   row.room_manual=prev?.room_manual===true;
+   row.room=row.room_manual||typeof incoming!=='string'?(prev?.room||''):incoming;
+   if(prev){row.enabled=prev.enabled;row.name=prev.name;row.actions_reviewed=prev.actions_reviewed;old.delete(row.id)}
+ }
+ const missing=[...old.values()].filter(x=>x.enabled);
+ if(missing.length&&!confirm(missing.length+' entité(s) sélectionnée(s) manquent dans HA. Les garder dans le projet ? Annuler laisse le projet intact.'))return false;
+ for(const x of missing){fresh.push(x);meta.set(x.id,{state:'Absente de HA',features:'—'})}
+ if(demo!==sim)$('events').checked=false;
+ install(fresh,sim,meta);return true
+}
+$('sync').disabled=!sessionKey;
+$('connection').textContent='Accès par Ingress. Lance une lecture pour charger les appareils.';
+let following=false,cycle=0,lastRevision=-1,timer;
+function pauseLive(){
+ linkState='Suivi arrêté';following=false;cycle++;clearTimeout(timer);$('pause').disabled=true;$('sync').disabled=!sessionKey;
+ $('liveStatus').textContent='Suivi arrêté · dernières valeurs conservées';
+ $('connection').textContent='Suivi arrêté. Relance la lecture pour actualiser les états.';
+}
+$('pause').onclick=pauseLive;
+function dashboard(data){
+ const rows=data.items, down=rows.filter(x=>['unavailable','unknown'].includes(x.state));
+ const samples=data.samples||[],latest=samples.at(-1);
+ $('kpis').replaceChildren();
+ for(const [name,n] of [['Entités',rows.length],['Disponibles',rows.length-down.length],['Indisponibles ou inconnues',down.length],['Dernier ping',latest===undefined?'—':latest+' ms']]){
+ let card=el('div',name);card.append(el('b',n));$('kpis').append(card)}
+ $('unavailable').textContent=down.length?down.map(x=>x.name).join(' · '):'Aucune entité indisponible dans cet inventaire.';
+ $('chart').replaceChildren();const max=Math.max(1,...samples);
+ for(const ms of samples){let bar=el('div','');bar.style.height=Math.max(2,ms/max*100)+'%';bar.title=ms+' ms';$('chart').append(bar)}
+ $('legend').textContent=samples.length?'Maximum '+max+' ms · '+samples.length+' mesures, de la plus ancienne à la plus récente.':'En attente de mesures.';
+ $('changes').replaceChildren();
+ for(const v of data.history||[]){let line=el('div','');line.className='change';line.append(el('small',new Date(v.at).toLocaleTimeString('fr-FR')),el('strong',v.id),el('span',v.old+' → '+v.new));$('changes').append(line)}
+ if(!$('changes').children.length)$('changes').textContent='Aucun changement observé.';
+}
+async function poll(first,id){
+ if(id!==cycle)return;
+ try{
+ const r=await fetch('./inventory',{headers:{'X-Bridge-App':sessionKey},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(20000)});
+ const data=await r.json();if(id!==cycle)return;
+ if(!r.ok){following=false;throw Error(data.error||'Session expirée. Relance le programme.')}
+ const live=!!data.status,sim=data.demo===true,ready=!live||['En direct','Simulation'].includes(data.status);
+ if(!live||/refusé|TLS/.test(data.status))following=false;
+ const status=(data.status||'Lecture REST')+' · '+new Date().toLocaleTimeString('fr-FR')+(ready?'':' · données non actualisées');
+ linkState=status;$('liveStatus').textContent=$('connection').textContent=status;
+ if(ready&&!data.items.length&&!demo){for(const x of items)snapshot.set(x.id,{state:'Absente de HA',features:'—'});linkState='Inventaire vide';render()}
+ if(ready&&data.items.length&&first){
+   if(!mergeInventory(data.items,sim)){pauseLive();return}
+   first=false;
+ }
+ if(data.area_status)$('areasInfo').textContent='Pièces · '+data.area_status+(data.area_time?' à '+new Date(data.area_time*1000).toLocaleTimeString('fr-FR'):'')+' · lecture toutes les 2 min';
+ if(data.revision!==lastRevision||!live){
+   dashboard(data);lastRevision=data.revision;
+   if(ready&&!first){
+    const map=new Map(data.items.map(x=>[x.id,x]));
+    for(const x of items){const info=map.get(x.id),line=$('state_'+x.id);
+     const val=info||{state:'Absente de HA',features:'—'};snapshot.set(x.id,val);
+     if(line)line.textContent=val.state+' · classe '+x.device_class+' · fonctions '+val.features}
+    if(document.activeElement?.tagName!=='INPUT')syncRooms(map);else lastRevision=-1;
+   }
+ }
+ }catch(e){if(id!==cycle)return;linkState='Lecture interrompue';$('liveStatus').textContent=$('connection').textContent='Lecture interrompue · '+e.message}
+ if(id!==cycle)return;
+ if(!$('reviewTab').hidden){
+   overview();
+   if(reviewed!==JSON.stringify(currentProject())){
+    $('deltaTitle').textContent='Projet modifié pendant la lecture. Rouvre le bilan avant de confirmer.';
+    $('commit').disabled=true;
+    $('delta').replaceChildren();
+   }
+ }
+ $('sync').disabled=false;$('pause').disabled=!following;
+ if(following)timer=setTimeout(()=>poll(first,id),2000);
+}
+$('sync').onclick=()=>{if(!sessionKey)return;clearTimeout(timer);following=true;lastRevision=-1;$('sync').disabled=true;$('pause').disabled=false;poll(true,++cycle)};
+$('startLive').onclick=()=>$('sync').click();
+$('startLive').disabled=!sessionKey;
+
+function roomMenu(selected=''){
+ const values=[...new Set(items.map(x=>x.room).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ $('roomFilter').replaceChildren(new Option('Toutes les pièces',''),new Option('Sans pièce','-'));
+ $('roomList').replaceChildren();
+ for(const v of values){$('roomFilter').add(new Option(v,'r'+v));const op=el('option',v);op.value=v;$('roomList').append(op)}
+ $('roomFilter').value=selected==='-'||values.includes(selected.slice(1))?selected:'';
+}
+function matchesRoom(x){const r=$('roomFilter').value;return !r||(r==='-'?!x.room:x.room===r.slice(1))}
+$('roomFilter').onchange=render;
+function guide(){
+ const active=items.filter(x=>x.enabled).length;
+ $('step').textContent=demo||!items.length?'Lis les appareils ou ouvre une sauvegarde JSON.':!active?'Sélectionne les appareils à exposer et indique leurs pièces.':!yaml?'Corrige la sélection dans le panneau YAML.':'Ouvre le bilan, confirme les changements puis télécharge le fragment YAML à vérifier.';
+ $('stepButton').textContent=demo||!items.length?'Lire les appareils':!active?'Choisir les appareils':!yaml?'Voir les contrôles':'Voir le YAML';
+ $('stepButton').onclick=()=>{if(demo||!items.length)$('sync').click();else $(!active?'query':!yaml?'msg':'preview').scrollIntoView({block:'center'})};
+}
+async function diagnostic(){
+ $('reportExport').disabled=true;$('reportView').textContent='';$('healthSummary').textContent='';
+ const box=$('health');box.textContent='Vérification en cours…';
+ try{
+ const response=await fetch('./diagnostic',{headers:{'X-Bridge-App':sessionKey},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6000)});
+ if(!response.ok)throw Error();
+ const d=await response.json();
+ const reportData=safeReport(d),text=JSON.stringify(reportData,null,2);
+ $('reportView').textContent=text;
+ $('reportExport').onclick=()=>save('diagnostic-rc4.json',text);
+ $('reportExport').disabled=false;
+ const ok=[reportData.connexion==='active',reportData.pieces==='synchronisées',reportData.stockage==='ok'].filter(Boolean).length;
+ $('healthSummary').textContent=ok+' / 3 contrôles locaux réussis (connexion, pièces, stockage) · '+(reportData.sauvegardes??'—')+' / 5 versions conservées';
+ const entries=[['Ingress','Accessible'],['Connexion Home Assistant',d.status],['Pièces de Home Assistant',d.areas],['Inventaire',d.count+' entités'],['Dernier ping',d.ping===null?'Aucune mesure':d.ping+' ms'],['Stockage',{ok:'Projet lisible, dossier accessible en écriture',read_only:'Lecture seule',invalid:'Projet illisible, restaurer une sauvegarde HAOS'}[d.storage]],['Version précédente',d.backup?'Disponible':'Disponible après deux enregistrements']];
+ box.replaceChildren();
+ for(const [k,v] of entries){const line=el('div','');line.className='health';line.append(el('strong',k),el('span',v));box.append(line)}
+ $('previous').disabled=!d.backup;
+ const hints=[];
+ if(d.storage!=='ok')hints.push('Exporte le projet JSON avant toute intervention sur le stockage. Vérifie le dossier de données et la sauvegarde HAOS.');
+ if(d.status!=='En direct')hints.push('Vérifie les journaux du module et la connexion au Supervisor. Relance la lecture après reconnexion.');
+ else if(!d.count)hints.push('Vérifie les domaines pris en charge dans HA puis relance la lecture.');
+ if(String(d.areas).includes('Indisponible'))hints.push('Les pièces sont conservées en mémoire. Contrôle le service de modèles HA puis patiente deux minutes.');
+ for(const hint of hints)box.append(el('p',hint));
+ }catch{box.textContent='Diagnostic inaccessible. Vérifie le démarrage du module et rouvre son interface via Home Assistant.'}
+}
+$('diagnose').onclick=diagnostic;
+$('previous').onclick=async()=>{
+ if(!confirm('Remplacer la sélection à l’écran par la version précédente ? Les modifications non enregistrées seront perdues.'))return;
+ try{
+ const res=await fetch('./previous',{headers:{'X-Bridge-App':sessionKey},cache:'no-store',redirect:'error'});
+ const data=await res.json();if(!res.ok||!data.project)throw Error();
+ const p=data.project,list=validate(p.entities);
+ if(following)pauseLive();
+ $('events').checked=p.events_verified;$('addEvents').checked=p.addEvents;
+ $('locale').value=p.locale;$('region').value=p.region;
+ install(list,false);tab('devices');note('Version précédente chargée. Vérifie la liste puis enregistre pour confirmer.');
+ }catch{note('Aucune sauvegarde précédente lisible.')}
+};
+
+reset();
+let revision=null;
+async function projectRequest(method){
+ const options={method,headers:{'X-Bridge-App':'1.0'},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)};
+ if(method==='POST'){
+  options.headers['Content-Type']='application/json';
+  options.body=JSON.stringify({revision,project:{version:'1.0',demo,entities:items,events_verified:$('events').checked,locale:$('locale').value,region:$('region').value,addEvents:$('addEvents').checked}});
+ }
+ const response=await fetch('./project',options),data=await response.json();
+ if(!response.ok)throw Error(data.error||'Accès refusé.');
+ revision=data.revision;
+ baseline=method==='POST'?JSON.parse(options.body).project:data.project;
+ return data.project;
+}
+$('persist').onclick=()=>tab('reviewTab');
+$('commit').onclick=async()=>{
+ if(saving)return;
+ if(reviewed!==JSON.stringify(currentProject())){review();return note('Le projet a changé. Vérifie la nouvelle comparaison avant de confirmer.')}
+ if(demo||revision===null)return note('Charge ton inventaire avant de sauvegarder.');
+ saving=true;$('commit').disabled=$('persist').disabled=true;
+ try{await projectRequest('POST');review();note('Sélection sauvegardée dans le stockage de l’application. Le YAML de Home Assistant est inchangé.')}
+ catch(e){note('Échec de sauvegarde. '+e.message)}
+ finally{saving=false;$('persist').disabled=false;review()}
+};
+async function restore(){
+ const main=document.querySelector('main');main.inert=true;
+ try{
+  const p=await projectRequest('GET');
+  if(p){
+   $('events').checked=p.events_verified;$('addEvents').checked=p.addEvents;
+   $('locale').value=p.locale;$('region').value=p.region;
+   install(validate(p.entities),false);note('Projet restauré. Lance la lecture pour rafraîchir les états.');
+  }else{install([],false);note('Clique sur Lire les appareils pour préparer ton premier projet.')}
+  $('persist').disabled=false;
+ }catch(e){note('Chargement impossible. '+e.message)}
+ finally{main.inert=false}
+}
+if(typeof window!=='undefined'){restore();diagnostic()}
+</script></html>

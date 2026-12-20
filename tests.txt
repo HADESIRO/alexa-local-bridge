@@ -1,0 +1,39 @@
+test_build (test_areas.Areas.test_build) ... ok
+test_internal (test_areas.Areas.test_internal) ... ok
+test_loss (test_areas.Areas.test_loss) ... ok
+test_old_local_choice (test_areas.Areas.test_old_local_choice) ... ok
+test_redirect (test_areas.Areas.test_redirect) ... ok
+test_atomic_failure (test_history.History.test_atomic_failure) ... ok
+test_legacy (test_history.History.test_legacy) ... ok
+test_no_rotation_on_conflict (test_history.History.test_no_rotation_on_conflict) ... ok
+test_retention_and_restart (test_history.History.test_retention_and_restart) ... ok
+test_routes (test_history.History.test_routes) ... ok
+test_conflict (test_ingress.Ingress.test_conflict) ... ok
+test_deny (test_ingress.Ingress.test_deny) ... ok
+test_persist (test_ingress.Ingress.test_persist) ... ok
+test_read (test_ingress.Ingress.test_read) ... ok
+test_refuse_demo (test_ingress.Ingress.test_refuse_demo) ... ok
+test_write (test_ingress.Ingress.test_write) ... ok
+test_auth_failure (test_live.LiveTests.test_auth_failure) ... ok
+test_limit (test_live.LiveTests.test_limit) ... ok
+test_reconnect (test_live.LiveTests.test_reconnect) ... ok
+test_bad_room (test_version.Version.test_bad_room) ... ok
+test_diagnostic (test_version.Version.test_diagnostic) ... ok
+test_failure_during_write (test_version.Version.test_failure_during_write) ... ok
+test_html_bindings (test_version.Version.test_html_bindings) ... ok
+test_migration (test_version.Version.test_migration) ... ok
+test_restore_previous (test_version.Version.test_restore_previous) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.333s
+
+OK
+Tests de logique OK
+Fusion OK
+Suivi OK
+Pièces et fusion OK
+Synchronisation, retrait, priorité manuelle et diagnostic 403 OK
+RC3 OK · noms proches, sélection, états, ajouts, retraits, pièces et réglages
+RC4 OK · restauration par champ, comparaison et confidentialité du rapport
+RC4 OK · comparaison entre versions A et B et reprise sans écriture
+RC3 OK · changement avant confirmation, conflit et sauvegarde simulée

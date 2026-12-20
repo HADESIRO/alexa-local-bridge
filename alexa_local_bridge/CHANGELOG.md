@@ -1,0 +1,29 @@
+# 1.0.0-rc4
+
+- Cinq versions antérieures conservées à chaque enregistrement confirmé.
+- Comparaison A vers B et restauration par champs sur les appareils communs.
+- Diagnostic local et export JSON agrégé.
+- Migration de la sauvegarde précédente RC3 et tests de rotation.
+
+# 1.0.0-rc3
+
+- Bilan ciblé sur les entités sélectionnées et accès direct aux corrections.
+- Détection des noms proches et des états inconnus, indisponibles ou absents.
+- Comparaison du projet local avant confirmation, format JSON 1.0 conservé.
+- Conseils de diagnostic et adaptation de la navigation mobile.
+- Tests de logique RC3 et scénario Playwright pour quatre largeurs.
+
+# 1.0.0-rc2
+
+- Lecture périodique des pièces et priorité aux choix manuels.
+- État de synchronisation visible dans le diagnostic.
+- Aide à l’analyse des journaux importés.
+- Tests de synchronisation et workflow GitHub Actions pour la construction Docker.
+
+# 1.0.0-rc1
+
+- Assistant de configuration et icône du module.
+- Classement manuel par pièce, recherche et filtres combinés.
+- Diagnostic du module et de la liaison à Home Assistant.
+- Conservation de la sauvegarde précédente et confirmation avant remplacement.
+- Lecture des projets 0.9, extension des tests de migration et de stockage.
