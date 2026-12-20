@@ -21,3 +21,4 @@ project*.json
 alexa-projet*.json
 diagnostic*.json
 alexa.fragment.yaml
+alexa.section.yaml
