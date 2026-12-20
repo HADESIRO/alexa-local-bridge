@@ -4,7 +4,7 @@ import json
 import time
 
 TEMPLATE = """{
-{%- for s in states if s.domain in ['light','switch','input_boolean','cover','climate','scene','script','sensor','binary_sensor'] and (s.domain != 'sensor' or s.attributes.get('device_class')=='temperature') -%}
+{%- for s in states if s.domain in ['light','switch','input_boolean','cover','climate','scene','script','sensor','binary_sensor'] and (s.domain != 'sensor' or s.attributes.get('device_class') in ['temperature','battery']) -%}
 {{ s.entity_id | to_json }}:{{ (area_name(s.entity_id) or '') | to_json }}{% if not loop.last %},{% endif %}
 {%- endfor -%}
 }"""

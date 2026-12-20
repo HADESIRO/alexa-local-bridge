@@ -1,3 +1,10 @@
+# 1.0.0-rc6
+
+- Titre du panneau Ingress et procédure d’affichage dans la barre latérale administrateur.
+- Maintenance locale avec seuil de batterie, alertes visuelles et historique en mémoire.
+- Rapports privés CSV et PDF et indicateurs par pièce et origine, dont Wi-Fi.
+- Dépendance ReportLab pour générer le PDF localement.
+
 # 1.0.0-rc5
 
 - Assistant par pièce et par origine déclarée, suggestions de noms et matrice de compatibilité estimée.

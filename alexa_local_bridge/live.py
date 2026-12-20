@@ -4,11 +4,13 @@ import time
 import json
 from threading import RLock
 import ssl
+from maintenance import Watch
 
 
 class Monitor:
     def __init__(self, normalize, demo=False):
         self.normalize = normalize
+        self.watch = Watch()
         self.demo = demo
         self.lock = RLock()
         self.rows = {}
@@ -28,12 +30,14 @@ class Monitor:
     def replace(self, rows):
         with self.lock:
             self.rows = {x['id']:x for x in self.normalize(rows)}
+            self.watch.replace(rows)
             self.change('Simulation' if self.demo else 'En direct')
 
     def event(self, data):
         eid = data.get('entity_id')
         row = self.normalize([data.get('new_state')])
         with self.lock:
+            self.watch.event(data)
             before = self.rows.get(eid)
             after = row[0] if row and row[0]['id']==eid else None
             if before == after:

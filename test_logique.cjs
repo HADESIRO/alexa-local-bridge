@@ -174,3 +174,19 @@ vm.runInContext(`
  console.log('RC4 OK · restauration par champ, comparaison et confidentialité du rapport');
 }
 `,c)
+vm.runInContext(`
+{
+ const d={observed:'2026',rooms:{Bureau:{available:2,total:3,low:1}},origins:{},events:[],rows:[
+ {id:'sensor.pile',name:'Pile',room:'Bureau',origin:'Non précisée',status:'Disponible',level:'12 %',low:true},
+ {id:'light.bureau',status:'Indisponible',level:'—',low:false},
+ {id:'switch.bureau',status:'Disponible',level:'—',low:false}
+ ]};
+ assert.equal(watchSummary(d.rooms)[0][2],'67 %');
+ $('watchFilter').value='alert';drawMaintenance(d);
+ assert.equal($('watchRows').children[0].children.length,3);
+ $('watchFilter').value='battery';drawMaintenance(d);
+ assert.equal($('watchRows').children[0].children.length,2);
+ assert.equal($('watchKpi').children[3].children[0].textContent,1);
+ console.log('RC6 OK · filtres de maintenance, alertes et disponibilité instantanée');
+}
+`,c)

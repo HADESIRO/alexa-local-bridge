@@ -2,6 +2,7 @@
 from threading import Event, Thread, Lock
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import time
+from maintenance import export_csv, export_pdf
 import json
 import os
 from pathlib import Path
@@ -100,7 +101,7 @@ def clean(p):
         if not isinstance(room,str) or len(room)>80 or not room.isprintable():
             raise ValueError()
         origin=x.get('origin','unknown')
-        if origin not in ('unknown','zigbee','tuya','other'):
+        if origin not in ('unknown','zigbee','tuya','wifi','other'):
             raise ValueError()
         out['entities'].append(dict(id=key,origin=origin,room=room.strip(),room_manual=x.get('room_manual',bool(room.strip())) is not False,name=x['name'],device_class=x['device_class'],
             enabled=x.get('enabled') is True,actions_reviewed=x.get('actions_reviewed') is True))
@@ -177,11 +178,11 @@ def handler(monitor,store,allowed='172.30.32.2'):
         def log_message(self,*args):
             pass
 
-        def send(self,status,data):
+        def send(self,status,data,mime=None):
             html=isinstance(data,bytes)
             body=data if html else json.dumps(data).encode()
             self.send_response(status)
-            self.send_header('Content-Type',('text/html' if html else 'application/json')+'; charset=utf-8')
+            self.send_header('Content-Type',mime or ('text/html' if html else 'application/json')+'; charset=utf-8')
             self.send_header('Cache-Control','no-store')
             self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Referrer-Policy','no-referrer')
@@ -196,6 +197,22 @@ def handler(monitor,store,allowed='172.30.32.2'):
                 return self.send(200,HTML.read_bytes())
             if self.headers.get('X-Bridge-App')!='1.0':
                 return self.send(403,{})
+            match=re.fullmatch(r'/maintenance/(json|pdf|csv)/([1-9]|[1-9][0-9]|100)',self.path)
+            if match:
+                fmt,threshold=match.groups()
+                try:
+                    project=store.read()['project']
+                    with monitor.lock:
+                        areas=dict(monitor.areas)
+                        status=monitor.status
+                    report=monitor.watch.report(project,areas,status,int(threshold))
+                    if fmt=='pdf':
+                        return self.send(200,export_pdf(report),'application/pdf')
+                    if fmt=='csv':
+                        return self.send(200,export_csv(report),'text/csv; charset=utf-8')
+                    return self.send(200,report)
+                except (KeyError,ValueError,OSError,TypeError):
+                    return self.send(500,dict(error='Rapport indisponible.'))
             if self.path=='/inventory':
                 return self.send(*monitor.read())
             if self.path=='/diagnostic':
@@ -259,7 +276,7 @@ if __name__=='__main__':
     with ThreadingHTTPServer(('0.0.0.0',8099),handler(cache,Store(Path('/data/project.json')))) as server:
         worker.start()
         Thread(target=follow,args=(cache,token,stop),daemon=True).start()
-        print('Alexa Local Bridge 1.0.0-rc5 · Ingress prêt')
+        print('Alexa Local Bridge 1.0.0-rc6 · Ingress prêt')
         try:
             server.serve_forever()
         finally:

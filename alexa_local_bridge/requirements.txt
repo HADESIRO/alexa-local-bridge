@@ -1,1 +1,2 @@
 websockets==16.0
+reportlab==4.4.10

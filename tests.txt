@@ -22,6 +22,15 @@ test_write (test_ingress.Ingress.test_write) ... ok
 test_auth_failure (test_live.LiveTests.test_auth_failure) ... ok
 test_limit (test_live.LiveTests.test_limit) ... ok
 test_reconnect (test_live.LiveTests.test_reconnect) ... ok
+test_binary (test_maintenance.Maintenance.test_binary) ... ok
+test_events (test_maintenance.Maintenance.test_events) ... ok
+test_exports (test_maintenance.Maintenance.test_exports) ... ok
+test_groups (test_maintenance.Maintenance.test_groups) ... ok
+test_isolation (test_maintenance.Maintenance.test_isolation) ... ok
+test_panel (test_maintenance.Maintenance.test_panel) ... ok
+test_unknown_and_units (test_maintenance.Maintenance.test_unknown_and_units) ... ok
+test_access (test_maintenance.Routes.test_access) ... ok
+test_wifi (test_maintenance.Routes.test_wifi) ... ok
 test_bad_room (test_version.Version.test_bad_room) ... ok
 test_diagnostic (test_version.Version.test_diagnostic) ... ok
 test_failure_during_write (test_version.Version.test_failure_during_write) ... ok
@@ -30,7 +39,7 @@ test_migration (test_version.Version.test_migration) ... ok
 test_restore_previous (test_version.Version.test_restore_previous) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 1.299s
+Ran 39 tests in 1.439s
 
 OK
 Tests de logique OK
@@ -40,6 +49,7 @@ Pièces et fusion OK
 Synchronisation, retrait, priorité manuelle et diagnostic 403 OK
 RC3 OK · noms proches, sélection, états, ajouts, retraits, pièces et réglages
 RC4 OK · restauration par champ, comparaison et confidentialité du rapport
+RC6 OK · filtres de maintenance, alertes et disponibilité instantanée
 RC4 OK · comparaison entre versions A et B et reprise sans écriture
 RC3 OK · changement avant confirmation, conflit et sauvegarde simulée
 RC5 OK · assistant, origine, nom unique, filtre par pièce et formats YAML

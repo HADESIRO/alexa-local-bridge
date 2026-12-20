@@ -1,16 +1,22 @@
-# Alexa Local Bridge 1.0.0-rc5
+# Alexa Local Bridge 1.0.0-rc6
 
 Cette version candidate s’installe comme application Home Assistant OS sur amd64 ou aarch64. Elle prépare la configuration Alexa et affiche les états de Home Assistant. Le skill, Lambda et les règles Cloudflare restent indépendants. Ne pas importer ce ZIP dans AWS.
+
+## Accès rapide
+
+Dans la fiche HAOS de l’application, active **Afficher dans la barre latérale** depuis un compte administrateur. Ouvre ensuite **Alexa Local Bridge → Maintenance**.
+
+[Documentation officielle Ingress](https://contributors.home-assistant.io/apps/guides/ingress/)
 
 ## Première installation
 
 1. Créer une sauvegarde HAOS et exporter le projet de l’ancienne interface au format JSON, si disponible. Extraire l’archive sur ordinateur.
 2. Avec Samba Share, copier le dossier alexa_local_bridge dans le partage local_apps. Avec Terminal & SSH, la destination est /local_apps/alexa_local_bridge. Vérifier la présence de config.yaml et Dockerfile directement à ce niveau.
-3. Dans Paramètres → Applications → Installer une application, sélectionner ⋮ → Rechercher les mises à jour. Actualiser. Sous Applications locales, sélectionner Alexa Local Bridge et installer. La construction requiert un accès Internet pour Python et websockets.
+3. Dans Paramètres → Applications → Installer une application, sélectionner ⋮ → Rechercher les mises à jour. Actualiser. Sous Applications locales, sélectionner Alexa Local Bridge et installer. La construction requiert un accès Internet pour Python, websockets et ReportLab.
 4. Démarrer le module, vérifier ses journaux, activer le démarrage automatique et l’affichage dans la barre latérale. Ouvrir l’interface via Home Assistant. Le premier diagnostic contrôle la liaison interne et le dossier de données.
 5. Ouvrir un projet JSON existant avant de lire les appareils, ou démarrer avec une sélection vide. L’assistant indique la prochaine action. Cocher uniquement les équipements voulus, choisir leurs noms vocaux et vérifier les pièces proposées. Cliquer sur « Vérifier et enregistrer » puis sur « Confirmer l’enregistrement ». Exporter aussi une copie JSON indépendante.
 
-## Mise à jour locale depuis V0.9, RC1, RC2, RC3 ou RC4
+## Mise à jour locale depuis V0.9, RC1, RC2, RC3, RC4 ou RC5
 
 Sauvegarder et exporter le projet, arrêter le module sans le désinstaller, remplacer les fichiers du même dossier local et rechercher les mises à jour. Installer la mise à jour ou reconstruire le module local. Conserver le même slug. Les pièces non vides de RC1 restent prioritaires. Les champs vides peuvent reprendre la pièce de Home Assistant. Vérifier les noms, puis enregistrer une fois le nouveau projet. Les actions de lecture et les exports ne changent pas la configuration du skill.
 
@@ -36,6 +42,7 @@ Le workflow .github/workflows/controle.yml lance les tests, construit une image 
 
 Tests locaux depuis la racine du dossier extrait, sous Linux avec Python 3.12, websockets 16 et Node.js
 
+    python -m pip install -r alexa_local_bridge/requirements.txt
     PYTHONPATH=alexa_local_bridge python -m unittest -v
     node test_logique.cjs
     node test_assistant.cjs
@@ -50,29 +57,28 @@ Les tests simulent le serveur HA et les objets de l’interface. Ils ne valident
 - https://contributors.home-assistant.io/apps/guides/ingress/
 - https://contributors.home-assistant.io/apps/guides/communication/
 
-## Nouveautés RC5
+## Nouveautés RC6
 
-> Version candidate pour HAOS. L’installation précédente a été confirmée par l’utilisateur. Le fonctionnement de cette nouvelle version sur le matériel reste à vérifier.
-## 01   Lire les capacités déclarées
-Dans Appareils, lance « Lire les appareils », puis ouvre Assistant. Choisis une pièce et une entité. L’assistant exploite le dernier relevé disponible. Après une modification dans HA, relis les appareils et recalcule le bilan.
-Pour les lampes, la luminosité, la couleur et le réglage du blanc dépendent des modes déclarés. Pour les volets, le module lit les indicateurs d’ouverture, de fermeture, de position et d’arrêt. Pour le chauffage, il relève les attributs de mesure et de consigne. Ces indices doivent être confirmés sur l’équipement.
-## 02   Renseigner les origines
-Choisis Zigbee2MQTT, Tuya Local ou Autre pour les équipements dont tu connais l’intégration. Les projets antérieurs démarrent avec « Non précisée ». Les origines sont conservées dans le projet par identifiant d’entité. Elles restent absentes du YAML Alexa et du diagnostic partagé.
-Les capacités sont recalculées à la lecture. Elles ne sont pas incluses dans les sauvegardes. Une restauration des origines est possible via Historique sans remplacer les noms, les pièces ni les sélections.
-## 03   Comprendre le tableau
-Candidats — le dernier relevé fournit des capacités et les règles locales de classe, d’événements et de contrôle des actions sont satisfaites.
-À vérifier — relevé manquant, capacité incertaine, classe modifiée ou état inconnu, absent ou indisponible. Contrôle l’équipement dans Home Assistant.
-Bloqués — la classe ou une vérification requise empêche l’export si cette entité est cochée. Ouvre sa fiche et examine la cause. Les compteurs de statut couvrent le filtre complet, y compris les appareils décochés.
-> Une entité candidate peut encore avoir un nom en double. Ouvre Bilan pour vérifier les noms et la sélection. Seule une découverte suivie d’un essai vocal confirme le comportement dans Alexa.
+> Version candidate HAOS. Le module affiche un tableau de maintenance local. Les nouvelles lectures ne modifient ni les appareils ni le filtre Alexa. Le titre de la barre latérale est « Alexa Local Bridge ».
+## 01   Activer la barre latérale
+Depuis un compte administrateur, ouvre Paramètres → Applications → Alexa Local Bridge. Démarre l’application, active « Afficher dans la barre latérale » sur sa fiche, puis sélectionne Alexa Local Bridge dans le menu de gauche. Ce choix se fait dans HAOS et peut déjà être disponible sur la RC5.
+Si l’entrée manque, ouvre d’abord l’interface Web depuis la fiche. Vérifie la version et les journaux, actualise la page puis contrôle que le panneau est visible dans tes préférences. L’accès Ingress reste réservé aux administrateurs et ne demande aucune ouverture de port.
+## 02   Suivre les batteries
+Ouvre Maintenance. Le relevé s’actualise toutes les 15 secondes sur cet onglet. Le seuil initial est de 20 % inclus. Choisis une autre valeur entre 10 et 40 % pour la session. Les alertes sont affichées dans le tableau. Aucun message, notification mobile ou ordre Alexa n’est envoyé.
+Le module lit les capteurs de batterie exprimés en pourcentage, les signaux binaires de pile faible et l’attribut battery_level des entités suivies. Un signal binaire actif déclenche toujours une alerte. Une mesure invalide ou exprimée en volts reste sans pourcentage.
+## 03   Interpréter le tableau
+Le filtre Anomalies regroupe les batteries faibles, les mesures manquantes et les états à vérifier. Le filtre Batteries affiche aussi les valeurs normales. Les compteurs et les exports conservent leur périmètre complet.
+Les tableaux utilisent les pièces HA et les choix manuels du projet enregistré. Dans Assistant, attribue Wi-Fi, Zigbee2MQTT ou Tuya Local puis confirme dans Bilan. Les capteurs sans affectation restent sans origine. Chaque origine est comptée séparément.
+> Les chiffres portent sur les entités. Une lampe et son capteur de pile peuvent compter deux fois. La part disponible décrit le relevé courant. Elle ne représente pas un taux de fonctionnement sur une journée.
 ---
-## 04   Configurer une pièce
-Filtre sur une pièce et éventuellement une origine. Choisis un équipement. Le nom proposé associe le type à la pièce ou à une partie de l’identifiant. Si un nom similaire existe dans le projet, un numéro est ajouté. Confirme pour modifier le brouillon ou ouvre la fiche pour saisir un autre nom.
-Le bouton de désélection agit seulement sur les appareils correspondant aux deux filtres et exige une pièce nommée. Relis le nombre affiché avant confirmation. Dans Bilan, vérifie les écarts puis confirme l’enregistrement du projet.
-## 05   Préparer le YAML
-Le fragment par défaut se fusionne sous alexa.smart_home. Utilise la section complète uniquement si la clé alexa est absente. Les deux formats trient les entités par pièce et par nom sans créer de groupes Alexa. Conserve les filtres et paramètres précédents. Vérifie la configuration dans Home Assistant avant de redémarrer.
-Le module ne lit pas le YAML actif et ne l’écrit pas. Les références !secret doivent correspondre à des entrées locales si l’option des événements est activée.
-## 06   Mettre à jour et revenir en arrière
-Exporte le projet JSON, conserve la RC4 et sauvegarde HAOS. Pour une installation depuis GitHub, intègre les fichiers décompressés à la racine du dépôt HADESIRO/alexa-local-bridge. Contrôle les changements et le workflow. Une fois la version disponible sur la branche utilisée, recherche les mises à jour dans HAOS.
-En installation locale, arrête le module et remplace seulement /local_apps/alexa_local_bridge avant de reconstruire. Conserve le slug et les données. Ne désinstalle pas le module. Dans les deux cas, vérifie la version affichée, les sélections et l’historique.
-En cas de régression, restaure la sauvegarde HAOS antérieure. La RC4 ignore le champ d’origine. Conserve l’export RC5 séparément pour éviter de perdre ce renseignement.
-> Tests locaux réussis — 30 tests Python, scénarios JavaScript et lecture des deux formats YAML avec PyYAML. Docker, navigateur, Ingress réel et commandes vocales restent à valider sur cette version.
+## 04   Consulter les changements
+Le tableau suit les éclairages, les interrupteurs, les volets, le chauffage, les interrupteurs virtuels, les capteurs binaires, les températures et les batteries. Les scènes et scripts sont exclus de ce calcul.
+L’historique retient en mémoire les 200 dernières transitions de disponibilité observées, horodatées en UTC. Les passages marche / arrêt ordinaires sont ignorés. Une entité indisponible ne prouve pas une panne du réseau. Vérifie son état dans HA et la liaison du matériel concerné.
+Le redémarrage du module efface cet historique. Une reconnexion recharge les états connus sans inventer d’incident pendant la coupure. En cas de perte de connexion, les dernières valeurs peuvent être anciennes.
+## 05   Exporter les rapports
+Les boutons Rapport CSV et Rapport PDF demandent un nouveau relevé du cache local avec le seuil choisi. Chaque fichier contient le détail, les synthèses par pièce et par origine et les transitions conservées. Le CSV utilise UTF-8 et le séparateur point-virgule. Utilise-le pour conserver les caractères que la police PDF ne restitue pas.
+Les exports incluent les noms et identifiants du logement. Garde-les privés. Pour un échange de support, préfère le rapport JSON agrégé de Diagnostic après relecture.
+## 06   Installer et revenir en arrière
+Sauvegarde HAOS, le projet JSON et la version précédente. Pour une installation GitHub, mets les fichiers extraits à la racine du dépôt en conservant les dossiers. Vérifie notamment maintenance.py, requirements.txt, Dockerfile et config.yaml dans alexa_local_bridge. Contrôle les tests GitHub Actions puis recherche les mises à jour dans HAOS.
+En installation locale, arrête le module et remplace uniquement son dossier dans /local_apps/ avant reconstruction. Conserve les données. Le premier démarrage nécessite la construction avec ReportLab. Pour revenir en arrière, restaure la sauvegarde HAOS précédente. Les anciennes versions ne reconnaissent pas l’origine Wi-Fi.
+> 39 tests Python et scénarios JavaScript et YAML réussis localement. Docker, Ingress, la barre latérale et le rendu sur téléphone restent à contrôler sur l’installation cible.

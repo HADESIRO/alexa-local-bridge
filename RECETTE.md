@@ -59,3 +59,13 @@ Une validation matérielle porte uniquement sur l’architecture effectivement t
 - [ ] Vérifier sur une copie la désélection limitée à la pièce et à l’origine choisies.
 - [ ] Vérifier les deux formats YAML sans remplacer les autres filtres. Exécuter le contrôle de configuration dans HA.
 - [ ] Vérifier l’interface mobile, la découverte, une commande Zigbee et une commande Tuya puis le retour arrière.
+
+## RC6 — maintenance et panneau HAOS
+
+- [ ] Sauvegarder HAOS et exporter le projet courant avant la mise à jour. Vérifier la construction et le démarrage de la RC6.
+- [ ] Activer le panneau administrateur sur la fiche du module. Tester le masquage, la réactivation et la navigation mobile via Ingress.
+- [ ] Vérifier les sélections et l’historique des projets. Comparer les origines après sauvegarde puis réouverture.
+- [ ] Comparer une batterie HA en % et un signal binaire avec Maintenance. Changer le seuil et vérifier que le YAML est inchangé.
+- [ ] Sur une entité de test, vérifier une indisponibilité puis un retour. Comparer les horaires UTC. Vérifier que les états marche / arrêt ne créent pas de déconnexions.
+- [ ] Télécharger les rapports CSV et PDF et comparer les totaux. Conserver les fichiers hors du dépôt.
+- [ ] Vérifier la reprise après redémarrage, la remise à zéro de l’historique de disponibilité et les commandes vocales de référence.

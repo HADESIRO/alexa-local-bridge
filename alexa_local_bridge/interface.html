@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Alexa Local Bridge · 1.0 RC5</title>
+<title>Alexa Local Bridge · 1.0 RC6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#172c41;font:15px/1.5 system-ui,sans-serif}header{background:#10273c;color:white}main,.bar,nav{max-width:1160px;margin:auto;padding:0 24px}.bar,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{padding-block:24px;font-size:19px;font-weight:650}.mark{background:#68e0c3;color:#123445;padding:3px 11px;border-radius:12px;font-size:23px}.push{margin-left:auto}nav{gap:20px}button,input,select,textarea{font:inherit;border:1px solid #c9d6df;padding:9px 13px;border-radius:9px;color:inherit;background:white;max-width:100%}button,summary,select{cursor:pointer}button{font-weight:600}button:hover{border-color:#008b78}nav button{background:none;border:0;border-bottom:3px solid transparent;color:#bfd0de;border-radius:0;padding:10px 0}nav button[aria-current=true]{border-color:#65e8c7;color:white}.cta{background:#006c60;color:white;border-color:#006c60}button:disabled{opacity:.5;cursor:default}main{padding-bottom:40px}h1{font-size:30px;letter-spacing:-1px;margin:28px 0 15px}h2{font-size:18px;margin:0 0 12px}p{margin:7px 0 15px}small,.hint{font-size:13px;color:#51667a}.bar small{color:#b4d7da}.panel,details{background:white;border:1px solid #dfe6ed;border-radius:15px;padding:20px;margin-bottom:16px}summary{font-weight:650;color:#006c60}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}.grid>*{min-width:0}input[type=checkbox]{accent-color:#007667;width:18px;height:18px;vertical-align:middle}.entity{padding:14px 0;border-top:1px solid #e2e8ee;display:grid;grid-template-columns:auto 1fr 43%;gap:12px;align-items:center}.entity label{min-width:0;overflow-wrap:anywhere}.entity input[type=text]{min-width:0;width:100%}.entity small{display:block}.toolbar{margin-bottom:14px}.toolbar input{flex:1;min-width:100px}textarea,pre{font:13px/1.6 monospace;width:100%;overflow:auto;tab-size:2}pre{background:#10273c;color:#def6f3;padding:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}.flag{background:#fff1cf;color:#76500c;padding:11px 15px;border-radius:9px;margin:10px 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats b{font-size:26px;display:block}.stats div{padding:15px;border-radius:12px;background:#e6f4f1}#msg{color:#9a3e17;font-weight:600;overflow-wrap:anywhere}#notice{color:#006c60}#loglist{max-height:380px;overflow:auto}#loglist div{padding:10px;border-bottom:1px solid #eee}code{overflow-wrap:anywhere}label{display:block;margin:7px 0}#rows{max-height:540px;overflow:auto}#preview{max-height:420px}button:focus-visible,input:focus-visible{outline:3px solid #38bda2}@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.bar,nav,main{padding-inline:13px}.entity{grid-template-columns:auto 1fr}.entity .fields input[type=text]{grid-column:1}.panel{padding:14px}nav{gap:14px}.push{margin-left:0}h1{font-size:25px}}
 #chart{display:flex;height:130px;align-items:flex-end;gap:4px;background:repeating-linear-gradient(#e9f2f5 0 1px, transparent 1px 32px);border-bottom:1px solid #9faeba}#chart div{background:#08796d;flex:1;max-width:36px;border-radius:4px 4px 0 0}.change{display:grid;grid-template-columns:75px 1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid #dfe6ed;overflow-wrap:anywhere}#unavailable{overflow-wrap:anywhere}#changes{max-height:400px;overflow:auto}@media(max-width:600px){.change{grid-template-columns:1fr}.stats b{font-size:20px}}.health{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #dfe6ed;flex-wrap:wrap}.fields{display:grid;gap:5px;min-width:0}.fields input+input{font-size:13px;background:#f6fafb}.guide{background:#dff5ef;border-color:#b3dfd4}.guide strong{color:#006c60}#roomFilter{max-width:185px}.bar svg{flex-shrink:0}#notice:empty{margin:0}nav{gap:15px}@media(max-width:600px){nav{gap:9px;font-size:13px}.fields{grid-column:2}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1;width:100%}.toolbar select{width:100%;min-width:0}.bar{font-size:16px}.line h1{font-size:22px}}.roomOrigin{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#37625e;gap:6px;flex-wrap:wrap}.roomOrigin button{padding:3px 7px;font-size:12px}.entity{padding:16px 3px}.entity:has(input:checked){background:#f1faf7}.panel{box-shadow:0 3px 12px #16324808}.panel,.guide{border-radius:12px}.health span{text-align:right;overflow-wrap:anywhere}#suggestions p{border-left:3px solid #d98421;padding:9px 14px;background:#fff8e9}#areaSummary{font-size:13px;font-weight:600;color:#14635a}#areasInfo{margin:8px 0;color:#446079;font-size:13px}@media(max-width:600px){.health span{text-align:left}.fields input{width:100%}}#historyDiff,#delta,#actions{max-height:42vh;overflow:auto;overflow-wrap:anywhere;padding-right:6px}
@@ -15,10 +15,17 @@
  .entity .fields{grid-column:1/-1;width:100%}.fields input{width:100%}
  .stats div{padding:9px}.stats b{font-size:21px}
 }
-#archiveTab label{min-width:0;max-width:100%}#healthSummary{padding:10px;background:#e2f4ef;border-radius:10px}#reportView{white-space:pre-wrap}.matrixBox{overflow:auto}#matrix{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#matrix caption{text-align:left;font-weight:bold;margin:16px 0 8px}#matrix td,#matrix th{padding:10px;text-align:right;border-bottom:1px solid #dfe9ed}#matrix th{background:#e2f4ef}#matrix :is(th,td):first-child{text-align:left}#setup label,#setup select{min-width:0;max-width:100%}#setup p{overflow-wrap:anywhere}#capReason{border-left:4px solid #087f82;padding:10px;background:#eff8f7}#pickDevice{width:100%}@media(max-width:600px){#matrix td,#matrix th{font-size:13px;padding:6px}#setup button{overflow-wrap:anywhere}}</style>
+#archiveTab label{min-width:0;max-width:100%}#healthSummary{padding:10px;background:#e2f4ef;border-radius:10px}#reportView{white-space:pre-wrap}.matrixBox{overflow:auto}#matrix{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#matrix caption{text-align:left;font-weight:bold;margin:16px 0 8px}#matrix td,#matrix th{padding:10px;text-align:right;border-bottom:1px solid #dfe9ed}#matrix th{background:#e2f4ef}#matrix :is(th,td):first-child{text-align:left}#setup label,#setup select{min-width:0;max-width:100%}#setup p{overflow-wrap:anywhere}#capReason{border-left:4px solid #087f82;padding:10px;background:#eff8f7}#pickDevice{width:100%}@media(max-width:600px){#matrix td,#matrix th{font-size:13px;padding:6px}#setup button{overflow-wrap:anywhere}}.watchGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mtScroll{overflow:auto;max-height:420px}.mtScroll table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+.mtScroll th,.mtScroll td{padding:10px;border-bottom:1px solid #dfe9ed;overflow-wrap:anywhere;min-width:80px}
+.mtScroll th{position:sticky;top:0;background:#e2f4ef}.mtScroll tr:nth-child(odd){background:#f3f6fa}
+#watchKpi .attention{background:#fff1d9;color:#803e0d}#watchStatus{font-weight:600}#watchRows td:first-child{min-width:150px}
+@media(max-width:850px){.watchGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav button{font-size:13px;overflow-wrap:anywhere}}
+</style>
 <header><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 256 256"><rect width="44" height="44" rx="60" fill="#10273c"/><path d="M37 121 L128 43 L219 121 M66 109 V201 H190 V109" stroke="#68e0c3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M100 134 V151 M128 106 V169 M156 127 V154" fill="none" stroke="white" stroke-width="15" stroke-linecap="round"/></svg>
- Alexa Local Bridge <small>V1.0 RC5</small><small class="push">Inventaire · Lecture seule</small></div>
-<nav><button data-tab="setup">Assistant</button><button data-tab="live">Suivi</button><button data-tab="devices" aria-current="true">Appareils</button><button data-tab="logs">Journaux</button><button data-tab="prefs">Réglages</button><button data-tab="healthTab">Diagnostic</button><button data-tab="reviewTab">Bilan</button><button data-tab="archiveTab">Historique</button></nav></header>
+ Alexa Local Bridge <small>V1.0 RC6</small><small class="push">Inventaire · Lecture seule</small></div>
+<nav><button data-tab="setup">Assistant</button><button data-tab="live">Suivi</button><button data-tab="devices" aria-current="true">Appareils</button><button data-tab="logs">Journaux</button><button data-tab="prefs">Réglages</button><button data-tab="healthTab">Diagnostic</button><button data-tab="reviewTab">Bilan</button><button data-tab="archiveTab">Historique</button><button data-tab="maintenance">Maintenance</button></nav></header>
 <main><p id="notice" role="status"></p>
 <section id="reviewTab" hidden>
 <h1>Bilan du projet</h1>
@@ -80,7 +87,7 @@
 <div class="line"><h2>1 · Choisir une pièce</h2><button id="refreshSetup" class="push">Recalculer le bilan</button></div>
 <p id="setupTime"></p>
 <div class="line"><label>Pièce <select id="scopeRoom"></select></label>
-<label>Origine <select id="scopeOrigin"><option value="">Toutes</option><option value="unknown">Non précisée</option><option value="zigbee">Zigbee2MQTT</option><option value="tuya">Tuya Local</option><option value="other">Autre</option></select></label></div>
+<label>Origine <select id="scopeOrigin"><option value="">Toutes</option><option value="unknown">Non précisée</option><option value="zigbee">Zigbee2MQTT</option><option value="wifi">Wi-Fi</option><option value="tuya">Tuya Local</option><option value="other">Autre</option></select></label></div>
 <div class="matrixBox"><table id="matrix"><caption>Compatibilité estimée dans ce filtre</caption><thead><tr><th>Origine déclarée</th><th>Total</th><th>Cochés</th><th>Candidats</th><th>À vérifier</th><th>Bloqués</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
 <small>Contrôles de classe, d’état, de capacités et de validation des actions. Les noms sont contrôlés séparément dans Bilan. Une commande vocale reste nécessaire pour confirmer la compatibilité Alexa.</small>
 </article>
@@ -95,6 +102,23 @@
 <article class="panel"><h2>3 · Contrôler les changements</h2>
 <div class="line"><button id="clearRoom">Décocher la sélection filtrée de cette pièce</button><button id="setupReview" class="cta">Ouvrir le bilan</button></div>
 <small>Les actions dans cet assistant modifient le brouillon. Aucune commande physique n’est envoyée.</small></article>
+</section>
+<section id="maintenance" hidden>
+<div class="line"><h1>Maintenance</h1><button id="refreshMaint" class="push">Actualiser</button></div>
+<article class="panel">
+<div class="line"><label>Alerte batterie à <select id="batteryLimit"><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>40</option></select> % ou moins</label>
+<button id="saveCSV" disabled>Rapport CSV</button><button id="savePDF" disabled>Rapport PDF</button></div>
+<p id="watchStatus" role="status"></p><p id="fileStatus" role="status"></p>
+<div id="watchKpi" class="stats"></div>
+<small>Lecture toutes les 15 secondes sur cet onglet. Les rapports privés reprennent toutes les lignes du dernier relevé à la demande, avec noms, pièces et identifiants.</small>
+</article>
+<article class="panel"><div class="line"><h2>Équipements à examiner</h2><label class="push">Voir <select id="watchFilter"><option value="alert">Anomalies</option><option value="battery">Batteries</option><option value="all">Toutes les entités</option></select></label></div>
+<div class="mtScroll" id="watchRows"></div>
+<small>Une batterie peut être représentée par plusieurs entités. Le seuil ne s’applique pas aux alertes binaires, qui suivent le signal de Home Assistant.</small></article>
+<div class="watchGrid"><article class="panel"><h2>Par pièce</h2><div class="mtScroll" id="watchRooms"></div></article>
+<article class="panel"><h2>Par origine</h2><div class="mtScroll" id="watchOrigins"></div></article></div>
+<small>Part des entités disponibles maintenant. Les origines et pièces manuelles proviennent du projet enregistré. Les capteurs non associés restent sans origine. Tuya Local et Wi-Fi sont comptés séparément.</small>
+<article class="panel"><h2>Historique de disponibilité</h2><div class="mtScroll" id="watchEvents"></div><small>200 dernières transitions observées, en UTC. Historique en mémoire jusqu’au redémarrage du module. Les coupures du collecteur ne génèrent pas de fausses pannes.</small></article>
 </section>
 </main>
 <script>
@@ -186,7 +210,7 @@ $('goBack').onclick=()=>tab('devices');
 
 function safeReport(d){
  return {
-  version:'1.0.0-rc5',
+  version:'1.0.0-rc6',
   connexion:d.status==='En direct'?'active':'à vérifier',
   pieces:d.areas==='Synchronisé'?'synchronisées':'à vérifier',
   stockage:['ok','invalid','read_only'].includes(d.storage)?d.storage:'inconnu',
@@ -284,7 +308,7 @@ async function prepareRestore(full){
 $('partial').onclick=()=>prepareRestore(false);
 $('whole').onclick=()=>prepareRestore(true);
 
-const origins={unknown:'Non précisée',zigbee:'Zigbee2MQTT',tuya:'Tuya Local',other:'Autre'};
+const origins={unknown:'Non précisée',zigbee:'Zigbee2MQTT',wifi:'Wi-Fi',tuya:'Tuya Local',other:'Autre'};
 function assess(x,info,verified){
  const domain=x.id.split('.')[0],errors=[],warnings=[];
  if(classes[domain]&&!classes[domain].includes(x.device_class))errors.push('Classe non prise en charge par cet export');
@@ -370,7 +394,81 @@ $('setupReview').onclick=()=>tab('reviewTab');
 
 function note(t){$('notice').textContent=t}
 function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
-function tab(id){if(id==='setup')setupView();if(id==='archiveTab')loadHistory();if(id==='reviewTab')review();if(id==='healthTab')diagnostic();document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===id));note('')}
+let maintenanceCycle=0,maintenanceTimer=null,lastReport=null;
+function watchTable(id,headers,rows,empty){
+ const box=$(id);box.replaceChildren();
+ if(!rows.length){box.append(el('p',empty));return}
+ const table=el('table',''),head=el('tr','');
+ for(const h of headers)head.append(el('th',h));
+ table.append(head);
+ for(const values of rows){
+  const tr=el('tr','');
+  for(const value of values)tr.append(el('td',value));
+  table.append(tr);
+ }
+ box.append(table);
+}
+function watchSummary(group){
+ return Object.entries(group).sort(([a],[b])=>a.localeCompare(b,'fr')).map(([name,v])=>
+ [name,v.available+' / '+v.total,Math.round(v.available*100/v.total)+' %',v.low]);
+}
+function drawMaintenance(d){
+ const rows=d.rows,filter=$('watchFilter').value;
+ const alert=x=>x.low||x.status!=='Disponible'||x.level==='Non mesuré';
+ const trouble=rows.filter(alert);
+ const subset=filter==='all'?rows:filter==='battery'?rows.filter(x=>x.level!=='—'):trouble;
+ $('watchKpi').replaceChildren();
+ for(const [label,value] of [['Entités',rows.length],['Indisponibles',rows.filter(x=>x.status==='Indisponible').length],['Inconnues / absentes',rows.filter(x=>['Inconnu','Absente'].includes(x.status)).length],['Batteries faibles',rows.filter(x=>x.low).length]]){
+  const card=el('div',label);card.append(el('b',value));if(value&&label!=='Entités')card.className='attention';$('watchKpi').append(card);
+ }
+ watchTable('watchRows',['Entité','Pièce','Origine','État','Batterie'],subset.map(x=>[x.name+' · '+x.id,x.room,x.origin,x.status,(x.low?'Alerte · ':'')+x.level]),
+ !d.observed?'En attente du premier relevé.':!rows.length?'Aucune entité suivie.':filter==='battery'?'Aucune batterie reconnue.':'Aucune anomalie sur ce relevé.');
+ for(const [id,key,label] of [['watchRooms','rooms','Pièce'],['watchOrigins','origins','Origine']])
+  watchTable(id,[label,'Disponibles','Part','Alertes pile'],watchSummary(d[key]),'Aucune donnée.');
+ watchTable('watchEvents',['Heure UTC','Entité','Avant','Après'],d.events.map(e=>[e.at,e.id,e.before,e.after]),'Aucune transition observée.');
+}
+async function watchFetch(kind,limit){
+ const res=await fetch('./maintenance/'+kind+'/'+limit,{headers:{'X-Bridge-App':sessionKey},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
+ if(!res.ok)throw Error();
+ return res;
+}
+function stopMaintenance(){
+ maintenanceCycle++;
+ if(maintenanceTimer!==null){clearTimeout(maintenanceTimer);maintenanceTimer=null}
+}
+async function refreshMaintenance(){
+ stopMaintenance();
+ const id=maintenanceCycle,limit=$('batteryLimit').value;
+ $('watchStatus').textContent='Actualisation…';
+ try{
+  const d=await (await watchFetch('json',limit)).json();
+  if(id!==maintenanceCycle)return;
+  lastReport=d;drawMaintenance(d);
+  $('watchStatus').textContent=d.status+' · '+(d.observed?'Dernière observation '+d.observed+' UTC':'Premier relevé en attente')+' · seuil '+d.threshold+' %'+(d.status==='En direct'?'':' · données potentiellement anciennes');
+  $('saveCSV').disabled=$('savePDF').disabled=!d.observed;
+ }catch{
+  if(id!==maintenanceCycle)return;
+  $('watchStatus').textContent='Lecture impossible. Les valeurs affichées peuvent être anciennes.';
+  $('saveCSV').disabled=$('savePDF').disabled=true;
+ }
+ if(id===maintenanceCycle)maintenanceTimer=setTimeout(refreshMaintenance,15000);
+}
+async function downloadMaintenance(kind){
+ $('fileStatus').textContent='Création du rapport…';
+ try{
+  const res=await watchFetch(kind,$('batteryLimit').value);
+  if(!res.headers.get('content-type')?.startsWith(kind==='csv'?'text/csv':'application/pdf'))throw Error();
+  const url=URL.createObjectURL(await res.blob()),a=el('a','');
+  a.href=url;a.download='maintenance-rc6.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('fileStatus').textContent='Rapport généré. Conserve ce fichier en lieu sûr.';
+ }catch{$('fileStatus').textContent='Échec de création du rapport.'}
+}
+$('watchFilter').onchange=()=>{if(lastReport)drawMaintenance(lastReport)};
+$('refreshMaint').onclick=$('batteryLimit').onchange=refreshMaintenance;
+$('saveCSV').onclick=()=>downloadMaintenance('csv');
+$('savePDF').onclick=()=>downloadMaintenance('pdf');
+
+function tab(id){if(id==='maintenance')refreshMaintenance();else stopMaintenance();if(id==='setup')setupView();if(id==='archiveTab')loadHistory();if(id==='reviewTab')review();if(id==='healthTab')diagnostic();document.querySelectorAll('section').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('[data-tab]').forEach(e=>e.setAttribute('aria-current',e.dataset.tab===id));note('')}
 document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>tab(e.dataset.tab));
 function save(name,data){const a=el('a','');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 async function copy(id){try{await navigator.clipboard.writeText($(id).textContent);note('Copie effectuée.')}catch{let r=document.createRange();r.selectNodeContents($(id));let s=getSelection();s.removeAllRanges();s.addRange(r);note('Texte sélectionné. Copie-le avec Ctrl+C ou Cmd+C.')}}

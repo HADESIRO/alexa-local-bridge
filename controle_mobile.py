@@ -16,6 +16,9 @@ def serve(route):
         return route.fulfill(json=dict(project=project,revision='r1'))
     if url=='https://bridge.invalid/diagnostic':
         return route.fulfill(json=dict(status='En direct',areas='Synchronisé',count=2,ping=4,storage='ok',backup=False))
+    if url=='https://bridge.invalid/maintenance/json/20':
+        row=dict(id='sensor.pile',name='Pile test',status='Disponible',room='Salon',origin='Autre',low=True,level='8 %')
+        return route.fulfill(json=dict(status='En direct',observed='12:00',threshold=20,events=[],rows=[row],rooms={},origins={}))
     route.abort()
 
 with sync_playwright() as pw:
@@ -26,8 +29,11 @@ with sync_playwright() as pw:
         page.route('**/*',serve)
         page.goto('https://bridge.invalid/')
         page.locator('#persist:enabled').wait_for()
-        for tab in ['devices','reviewTab','healthTab','live','prefs','logs','archiveTab','setup']:
+        for tab in ['devices','reviewTab','healthTab','live','prefs','logs','archiveTab','setup','maintenance']:
             page.locator('[data-tab="'+tab+'"]').click()
+            if tab=='maintenance':
+                page.locator('#savePDF:enabled').wait_for()
+                assert '8 %' in page.locator('#watchRows').inner_text()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,tab)
         page.locator('[data-tab="reviewTab"]').click()
         assert page.locator('#actions button').count()==2
